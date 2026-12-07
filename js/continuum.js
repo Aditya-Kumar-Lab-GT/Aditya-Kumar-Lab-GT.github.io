@@ -572,7 +572,7 @@
   const STEPS = [
     { name: 'Rupture', kind: 'canvas', scene: 'crack', dur: 4, load: 4, p0: 0.125, word: 0, right: '' },
     { name: 'Cavitation', kind: 'frames', fig: 'cav', dir: 'images/cavitation', n: 40, secs: 9, word: 0,
-      label: () => 'Three simulations · stretch increasing',
+      label: () => 'The Poker-Chip Experiments',
       title: 'A cavity pops open.',
       text: 'Pull a thin disk of rubber bonded between rigid plates and voids suddenly open inside it. We work out when ' + link('research.html#soft', 'cavitation') + ' sets in, where, and why.',
       right: link('publications.html#poker-chip-gent', 'Kumar &amp; Lopez-Pamies 2021') + ' · ' + link('publications.html#poker-chip-synthetic', 'Kamarei et al. 2024') },

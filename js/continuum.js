@@ -489,12 +489,12 @@
       title: 'A cavity pops open.',
       text: 'Pull a thin disk of rubber bonded between rigid plates and voids suddenly open inside it. We work out when ' + link('research.html#soft', 'cavitation') + ' sets in, where, and why.',
       right: link('publications.html#poker-chip-gent', 'Kumar &amp; Lopez-Pamies 2021') + ' · ' + link('publications.html#poker-chip-synthetic', 'Kamarei et al. 2024') },
-    { name: 'Puncture', kind: 'frames', fig: 'sim', dir: 'images/puncture', n: 49, secs: 10, word: 0,
+    { name: 'Puncture', kind: 'frames', fig: 'sim', dir: 'images/puncture', n: 49, secs: 10, word: 0, shift: true,
       label: f => 'Indenter depth ' + (0.05 + 9.51 * f).toFixed(1) + ' mm',
       title: 'A needle pushes in.',
       text: 'Push an indenter into a soft gel and a crack runs ahead of it, with damage (gold) concentrated at the tip. One of our finite-element simulations of ' + link('research.html#soft', 'puncture') + '.',
       right: 'Recorded finite-element simulation' },
-    { name: 'Fracture', kind: 'video', fig: 'vid', word: 0,
+    { name: 'Fracture', kind: 'video', fig: 'vid', word: 0, clear: true,
       clips: [{ src: 'videos/thermal.mp4', cap: 'Thermal shock cracks' }, { src: 'videos/branching.mp4', cap: 'Dynamic crack branching' }],
       title: 'It cracks.',
       text: 'From a slab cooled too fast to a crack that splits as it runs, we develop the theory of how ' + link('research.html#fracture', 'fracture') + ' begins and spreads, and compute it with meshes that follow the crack.',
@@ -526,6 +526,7 @@
     const H = heroEl.clientHeight, small = window.innerWidth <= 1200;
     let top, bottom;
     if (small) { top = 84 + (cur && cur.title ? note.offsetHeight + 10 : 0); bottom = heroCopy.offsetHeight + 96 + 14; }
+    else if (cur && cur.clear) { top = 84; bottom = 96 + heroCopy.offsetHeight + 34; }
     else { top = 84; bottom = 96 + Math.round(heroCopy.offsetHeight * 0.55) + 16; }
     media.style.setProperty('--media-top', top + 'px');
     media.style.setProperty('--media-h', Math.max(120, H - top - bottom) + 'px');
@@ -546,6 +547,7 @@
     const tok = ++token;
     si = i; const step = STEPS[i]; cur = step;
     Object.values(figs).forEach(f => f.classList.remove('on')); vid.pause();
+    if (step.fig) figs[step.fig].classList.toggle('r', !!step.shift);
     note.classList.remove('on');
     hero.setAuto(null);
     heroField.style.opacity = '0';

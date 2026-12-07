@@ -16,7 +16,8 @@
 
 <header class="nav">
   <a class="brand" href="index.html">Kumar Research Group</a>
-  <nav aria-label="Main">
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <nav id="site-nav" aria-label="Main">
     <a href="research.html">Research</a>
     <a href="publications.html">Publications</a>
     <a href="team.html" aria-current="page">Team</a>
@@ -112,5 +113,6 @@ document.querySelectorAll('.ph').forEach(function (el) {
   else el.textContent = el.dataset.initials;
 });
 </script>
+<script src="js/nav.js"></script>
 </body>
 </html>

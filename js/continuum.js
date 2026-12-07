@@ -271,6 +271,77 @@
       }
     }
 
+    /* ---------- artery wall: growth, fibre remodeling, residual stress ---------- */
+    /* A thick-walled tube thickens as it grows. Growth changes the stress-free shape, so the
+       closed ring is residually stressed (inner wall compressed, outer wall stretched). Cutting
+       the wall releases that stress and the ring springs open by its opening angle. */
+    let aG = 0, aS = 0, aCut = 0;
+    const ALPHA = 2.1, BETA0 = 0.78;
+    const lamColor = (l, a) => {
+      const q = clamp((l - 1) / 0.3, -1, 1), c0 = [206, 218, 238];
+      const c1 = q < 0 ? [86, 132, 205] : [234, 170, 0], m = Math.abs(q);
+      return 'rgba(' + ((c0[0] + (c1[0] - c0[0]) * m) | 0) + ',' + ((c0[1] + (c1[1] - c0[1]) * m) | 0) + ',' + ((c0[2] + (c1[2] - c0[2]) * m) | 0) + ',' + a + ')';
+    };
+    function arteryGeom() {
+      const th = smooth(aG), Ri = 1, t = 0.34 + 0.84 * th, Ro = Ri + t, Rm = (Ri + Ro) / 2;
+      const al = ALPHA * (0.12 + 0.88 * th), psi1 = TAU - al, f1 = TAU / psi1;
+      const rho1i2 = Math.pow(Rm * f1, 2) - (Rm * Rm - Ri * Ri) * f1;
+      const psi = TAU - al * aS, f = TAU / psi;
+      const rhoi2 = Math.pow(Rm * f, 2) - (Rm * Rm - Ri * Ri) * f;
+      const rho = R => Math.sqrt(Math.max(1e-6, rhoi2 + (R * R - Ri * Ri) * f));
+      const lam = R => (rho(R) * psi) / (Math.sqrt(Math.max(1e-6, rho1i2 + (R * R - Ri * Ri) * f1)) * psi1);
+      return { th, Ri, Ro, t, al, psi, rho, lam };
+    }
+    function arteryDraw() {
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      const u = Math.min(H * 0.115, W * 0.1), cx = W * (W < 760 ? 0.5 : 0.6), cy = H * (W < 760 ? 0.3 : 0.33);
+      const G = arteryGeom(), a0 = Math.PI / 2, A = a0 - G.psi / 2, Bn = a0 + G.psi / 2;
+      const NR = 11, beta = BETA0 * (1 - 0.8 * G.th);
+      /* lumen */
+      const rl = G.rho(G.Ri) * u;
+      ctx.beginPath(); ctx.arc(cx, cy, rl, A, Bn);
+      ctx.strokeStyle = 'rgba(86,132,205,0.10)'; ctx.lineWidth = 1; ctx.stroke();
+      /* spokes */
+      ctx.beginPath();
+      const ns = 72;
+      for (let i = 0; i <= ns; i++) {
+        const ph = A + (Bn - A) * (i / ns);
+        ctx.moveTo(cx + Math.cos(ph) * G.rho(G.Ri) * u, cy + Math.sin(ph) * G.rho(G.Ri) * u);
+        ctx.lineTo(cx + Math.cos(ph) * G.rho(G.Ro) * u, cy + Math.sin(ph) * G.rho(G.Ro) * u);
+      }
+      ctx.strokeStyle = 'rgba(100,140,210,0.14)'; ctx.lineWidth = 1; ctx.stroke();
+      /* rings, coloured by circumferential stretch relative to the stress-free (open) shape */
+      for (let j = 0; j <= NR; j++) {
+        const R = G.Ri + G.t * (j / NR), rr = G.rho(R) * u, col = lamColor(G.lam(R), 0.95);
+        ctx.beginPath(); ctx.arc(cx, cy, rr, A, Bn);
+        ctx.strokeStyle = col; ctx.lineWidth = j === NR && aG < 1 ? 2.4 : 1.2; ctx.stroke();
+      }
+      /* collagen fibres: two families that rotate toward the circumferential direction */
+      const nf = 44;
+      for (let l = 0; l < NR; l++) {
+        const R = G.Ri + G.t * ((l + 0.5) / NR), rr = G.rho(R) * u, sg = l % 2 ? 1 : -1;
+        const len = Math.min(0.14 * u, 0.5 * (G.t / NR) * u / Math.max(0.2, Math.sin(Math.abs(beta))));
+        ctx.beginPath();
+        for (let m = 0; m < nf; m++) {
+          const ph = A + (Bn - A) * ((m + 0.5 + (l % 2) * 0.5) / nf);
+          const dx = Math.cos(ph + Math.PI / 2 + sg * beta) * len, dy = Math.sin(ph + Math.PI / 2 + sg * beta) * len;
+          const px = cx + Math.cos(ph) * rr, py = cy + Math.sin(ph) * rr;
+          ctx.moveTo(px - dx, py - dy); ctx.lineTo(px + dx, py + dy);
+        }
+        ctx.strokeStyle = lamColor(G.lam(R), 0.55); ctx.lineWidth = 1.1; ctx.stroke();
+      }
+      /* the cut */
+      if (aCut > 0 || aS > 0) {
+        const pulse = aS > 0 ? 1 : aCut;
+        for (const ph of [A, Bn]) {
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ph) * G.rho(G.Ri) * u, cy + Math.sin(ph) * G.rho(G.Ri) * u);
+          ctx.lineTo(cx + Math.cos(ph) * G.rho(G.Ro) * u, cy + Math.sin(ph) * G.rho(G.Ro) * u);
+          ctx.strokeStyle = 'rgba(255,226,140,' + (0.9 * pulse).toFixed(2) + ')'; ctx.lineWidth = 2.2; ctx.stroke();
+        }
+      }
+    }
     /* ---------- scenes ---------- */
     let flowObs = { x: 0, y: 0 };
 
@@ -352,10 +423,18 @@
       /* tissue growth: cells divide and push, pressure builds */
       growth: {
         irr: true,
-        init() { colonyInit(); },
-        step(p) { colonyStep(p); },
-        draw() { colonyDraw(); },
-        hud() { return 'Cells ' + fmt(cn) + ' · Peak pressure ' + peak.toFixed(2); }
+        init() { aG = 0; aS = 0; aCut = 0; },
+        step(p) {
+          aG = clamp(p / 0.5, 0, 1);
+          aCut = clamp((p - 0.5) / 0.04, 0, 1) * (p < 0.58 ? 1 : 0);
+          aS = smooth(clamp((p - 0.58) / 0.26, 0, 1));
+        },
+        draw() { arteryDraw(); },
+        hud() {
+          const G = arteryGeom(), b = Math.round(BETA0 * (1 - 0.8 * G.th) * 57.3);
+          return aS > 0 ? 'Wall cut · Opening angle ' + Math.round(G.al * aS * 57.3) + '\u00b0'
+            : 'Growth \u03b8 ' + (1 + 1.4 * G.th).toFixed(2) + ' · Fiber angle ' + b + '\u00b0 · Wall t/R ' + (G.t / G.Ri).toFixed(2);
+        }
       },
 
       /* a gel stretched uniaxially */
@@ -483,7 +562,7 @@
   const figs = { cav: document.getElementById('m-cav'), sim: document.getElementById('m-sim'), vid: document.getElementById('m-vid') };
   const link = (h, t) => '<a href="' + h + '">' + t + '</a>';
   const STEPS = [
-    { name: 'Rupture', kind: 'canvas', scene: 'crack', dur: 14, word: 0, right: '' },
+    { name: 'Rupture', kind: 'canvas', scene: 'crack', dur: 9.5, word: 0, right: '' },
     { name: 'Cavitation', kind: 'frames', fig: 'cav', dir: 'images/cavitation', n: 40, secs: 9, word: 0,
       label: () => 'Three simulations · stretch increasing',
       title: 'A cavity pops open.',
@@ -499,10 +578,10 @@
       title: 'It cracks.',
       text: 'From a slab cooled too fast to a crack that splits as it runs, we develop the theory of how ' + link('research.html#fracture', 'fracture') + ' begins and spreads, and compute it with meshes that follow the crack.',
       right: link('https://doi.org/10.1016/j.cma.2026.119622', 'Dahal, Gupta &amp; Kumar 2026') },
-    { name: 'Growth and remodeling', kind: 'canvas', scene: 'growth', dur: 14, word: 2,
+    { name: 'Growth and remodeling', kind: 'canvas', scene: 'growth', dur: 15, word: 2,
       title: 'It grows and remodels.',
-      text: link('research.html#tissue', 'Living tissue') + ' adds mass, reorganizes, and builds up internal stress as it grows. We model it with the geometry of growth.',
-      right: probe }
+      text: link('research.html#tissue', 'Living tissue') + ' grows by adding mass, and its collagen fibers reorient. Growth changes the stress-free shape, so residual stress builds up. Cut an artery wall and it springs open.',
+      right: link('publications.html#arterial-growth', 'Kumar &amp; Yavari 2025') }
   ];
   let si = -1, token = 0, heroVisible = true, cur = null;
   /* progress bar: one segment per scene, clickable, filling as each plays */

@@ -420,11 +420,12 @@
     let last = performance.now(), acc = 0, hudT = 0;
     function loop(now) {
       requestAnimationFrame(loop);
-      if (!running || !visible || switching || !sc) { last = now; return; }
+      if (!running || !visible || switching || !sc || self.hold) { last = now; return; }
       acc += Math.min(now - last, 50); last = now;
       if (auto) {
         const dur = auto.dur[auto.i] * 60;
         pT = Math.min(1, frames / (dur * 0.8));
+        if (frames > dur && auto.onEnd) { auto.onEnd(); return; }
         if (frames > dur) { auto.i = (auto.i + 1) % auto.order.length; fadeTo(auto.order[auto.i]); if (auto.onChange) auto.onChange(auto.i); return; }
       }
       let n = 0;
@@ -465,94 +466,123 @@
     return self;
   }
 
-  /* ---------- hero ---------- */
+  /* ---------- hero: one sequence, the live lattice then recorded simulations ---------- */
   const heroEl = document.getElementById('hero');
   const hero = createField(document.getElementById('field'), heroEl);
+  const heroField = document.getElementById('field');
   const words = [...document.querySelectorAll('.word')];
   const hudIndex = document.getElementById('hud-index');
   const hudName = document.getElementById('hud-name');
   const hudData = document.getElementById('hud-data');
-  const HERO = ['crack', 'flow', 'growth'];
-  const HNAME = ['Rupture', 'Flow', 'Form'];
-  const HDUR = [12, 9, 14];
-  const heroAuto = { order: HERO, dur: HDUR, i: 0, onChange: i => setActive(i) };
-  function setActive(i) {
-    words.forEach((w, k) => w.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
-    hudIndex.textContent = '0' + (i + 1); hudName.textContent = HNAME[i];
+  const hudRight = document.querySelector('.hud-r');
+  const heroCopy = heroEl.querySelector('.hero-copy');
+  const media = document.getElementById('hero-media');
+  const note = document.getElementById('hero-note');
+  const probe = hudRight.textContent;
+  const vid = document.querySelector('#m-vid video');
+  const figs = { cav: document.getElementById('m-cav'), sim: document.getElementById('m-sim'), vid: document.getElementById('m-vid') };
+  const link = (h, t) => '<a href="' + h + '">' + t + '</a>';
+  const STEPS = [
+    { name: 'Rupture', kind: 'canvas', scene: 'crack', dur: 14, word: 0, right: '' },
+    { name: 'Cavitation', kind: 'frames', fig: 'cav', dir: 'images/cavitation', n: 40, secs: 9, word: 0,
+      label: () => 'Three simulations · stretch increasing',
+      title: 'A cavity pops open.',
+      text: 'Pull a thin disk of rubber bonded between rigid plates and voids suddenly open inside it. We work out when ' + link('research.html#soft', 'cavitation') + ' sets in, where, and why.',
+      right: link('publications.html#poker-chip-gent', 'Kumar &amp; Lopez-Pamies 2021') + ' · ' + link('publications.html#poker-chip-synthetic', 'Kamarei et al. 2024') },
+    { name: 'Puncture', kind: 'frames', fig: 'sim', dir: 'images/puncture', n: 49, secs: 10, word: 0,
+      label: f => 'Indenter depth ' + (0.05 + 9.51 * f).toFixed(1) + ' mm',
+      title: 'A needle pushes in.',
+      text: 'Push an indenter into a soft gel and a crack runs ahead of it, with damage (gold) concentrated at the tip. One of our finite-element simulations of ' + link('research.html#soft', 'puncture') + '.',
+      right: 'Recorded finite-element simulation' },
+    { name: 'Fracture', kind: 'video', fig: 'vid', word: 0,
+      clips: [{ src: 'videos/thermal.mp4', cap: 'Thermal shock cracks' }, { src: 'videos/branching.mp4', cap: 'Dynamic crack branching' }],
+      title: 'It cracks.',
+      text: 'From a slab cooled too fast to a crack that splits as it runs, we develop the theory of how ' + link('research.html#fracture', 'fracture') + ' begins and spreads, and compute it with meshes that follow the crack.',
+      right: link('https://doi.org/10.1016/j.cma.2026.119622', 'Dahal, Gupta &amp; Kumar 2026') },
+    { name: 'Growth and remodeling', kind: 'canvas', scene: 'growth', dur: 14, word: 2,
+      title: 'It grows and remodels.',
+      text: link('research.html#tissue', 'Living tissue') + ' adds mass, reorganizes, and builds up internal stress as it grows. We model it with the geometry of growth.',
+      right: probe }
+  ];
+  let si = -1, token = 0, heroVisible = true, cur = null;
+  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; if (cur && cur.kind === 'video') { if (heroVisible) vid.play().catch(() => {}); else vid.pause(); } }, { threshold: 0 }).observe(heroEl);
+
+  function layout(step) {
+    const showNote = !!step.title;
+    const noteH = showNote ? note.offsetHeight : 0;
+    const top = showNote ? 96 + noteH + 14 : 96;
+    const bottom = heroCopy.offsetHeight + 96 + 24;
+    media.style.setProperty('--media-top', top + 'px');
+    media.style.setProperty('--media-h', Math.max(120, heroEl.clientHeight - top - bottom) + 'px');
   }
-  hero.hud = s => { hudData.textContent = s; };
-  hero.setScene('crack');
-  setActive(0);
-  if (reduce) { hero.settle(0.9, 360); }
-  else { hero.setAuto(heroAuto); }
-  words.forEach((w, i) => w.addEventListener('click', () => {
-    heroAuto.i = i; setActive(i);
-    if (reduce) { hero.setScene(HERO[i]); hero.settle(0.9, 360); } else hero.fadeTo(HERO[i]);
-  }));
+  function setNote(step) {
+    note.classList.remove('on');
+    if (!step.title) return;
+    note.querySelector('h3').textContent = step.title;
+    note.querySelector('p').innerHTML = step.text;
+  }
+  function frameImgs(step) {
+    if (!step.imgs) { step.imgs = []; for (let k = 0; k < step.n; k++) { const im = new Image(); im.src = step.dir + '/f' + String(k).padStart(2, '0') + '.webp'; step.imgs.push(im); } }
+    return step.imgs;
+  }
+  function next() { go((si + 1) % STEPS.length); }
 
-  /* ---------- scroll story ---------- */
-  const storyEl = document.getElementById('story');
-  const story = createField(document.getElementById('story-field'), storyEl.querySelector('.pin'));
-  const CH = ['gel', 'cav', 'growth', 'sim'];
-
-  /* the cavitation and puncture chapters play recorded finite-element runs: frames are scrubbed by scroll */
-  function framePlayer(id, dir, n, label) {
-    const el = document.getElementById(id), img = el.querySelector('img');
-    const frames = [];
-    let k0 = -1, loaded = false;
-    const url = k => dir + '/f' + String(k).padStart(2, '0') + '.webp';
-    return {
-      el,
-      load() { if (loaded) return; loaded = true; for (let k = 0; k < n; k++) { const im = new Image(); im.src = url(k); frames.push(im); } },
-      show(frac) {
-        const k = Math.round(clamp(frac, 0, 1) * (n - 1));
-        story.simText = label(k / (n - 1));
-        if (k === k0) return;
-        k0 = k; img.src = frames[k] ? frames[k].src : url(k);
+  function go(i) {
+    const tok = ++token;
+    si = i; const step = STEPS[i]; cur = step;
+    Object.values(figs).forEach(f => f.classList.remove('on')); vid.pause();
+    note.classList.remove('on');
+    hero.setAuto(null);
+    heroField.style.opacity = '0';
+    hudIndex.textContent = '0' + (i + 1); hudName.textContent = step.name;
+    hudRight.innerHTML = step.right; hudData.textContent = '';
+    words.forEach((w, k) => w.setAttribute('aria-pressed', k === step.word ? 'true' : 'false'));
+    setNote(step); layout(step);
+    setTimeout(() => {
+      if (tok !== token) return;
+      if (step.title) note.classList.add('on');
+      if (step.kind === 'canvas') {
+        hero.setScene(step.scene); heroField.style.opacity = '1'; hero.hold = false;
+        hero.setAuto({ order: [step.scene], dur: [step.dur], i: 0, onEnd: () => { if (tok === token) next(); } });
+      } else if (step.kind === 'frames') {
+        hero.hold = true;
+        const imgs = frameImgs(step), el = figs[step.fig].querySelector('img');
+        el.src = imgs[0].src; figs[step.fig].classList.add('on');
+        let el_t = 0, last = performance.now(), k0 = -1;
+        const loop = now => {
+          if (tok !== token) return;
+          requestAnimationFrame(loop);
+          const dt = Math.min(now - last, 60); last = now;
+          if (!heroVisible || document.hidden) return;
+          el_t += dt / 1000;
+          const f = Math.min(1, el_t / (step.secs * 0.85)), k = Math.round(f * (step.n - 1));
+          hudData.textContent = step.label(f);
+          if (k !== k0) { k0 = k; el.src = imgs[k].src; }
+          if (el_t > step.secs) { token++; next(); }
+        };
+        requestAnimationFrame(loop);
+      } else {
+        hero.hold = true;
+        let c = 0;
+        const play = () => {
+          if (tok !== token) return;
+          vid.src = step.clips[c].src; hudData.textContent = step.clips[c].cap;
+          vid.play().then(() => figs.vid.classList.add('on')).catch(() => next());
+        };
+        vid.onended = () => { if (tok !== token) return; c++; if (c >= step.clips.length) next(); else play(); };
+        play();
       }
-    };
+    }, 450);
   }
-  const players = {
-    cav: framePlayer('cav', 'images/cavitation', 40, () => 'Three simulations · stretch increasing'),
-    sim: framePlayer('sim', 'images/puncture', 49, f => 'Indenter depth ' + (0.05 + 9.51 * f).toFixed(1) + ' mm')
-  };
-  new IntersectionObserver(es => { if (es[0].isIntersecting) Object.values(players).forEach(p => p.load()); }, { rootMargin: '1800px 0px' }).observe(storyEl);
-  const chapters = [...storyEl.querySelectorAll('.chapter')];
-  const ticks = [...storyEl.querySelectorAll('.rail li')];
-  const sIndex = document.getElementById('story-index');
-  const sName = document.getElementById('story-name');
-  const sData = document.getElementById('story-data');
-  const CNAMES = ['Stretch', 'Cavitation', 'Growth and remodeling', 'Fracture'];
-  story.hud = s => { sData.textContent = s; };
-  story.setScene('gel');
-  let cur = 0;
-  function setChapter(i) {
-    if (i === cur) return;
-    cur = i;
-    chapters.forEach((c, k) => { c.classList.toggle('on', k === i); c.inert = k !== i; });
-    ticks.forEach((t, k) => t.classList.toggle('on', k === i));
-    sIndex.textContent = '0' + (i + 1); sName.textContent = CNAMES[i];
-    Object.keys(players).forEach(k => players[k].el.classList.toggle('on', CH[i] === k));
-    if (reduce) { story.setScene(CH[i]); story.settle(0.9, 360); } else story.fadeTo(CH[i]);
-  }
-  let ticking = false;
-  function storyUpdate() {
-    ticking = false;
-    const r = storyEl.getBoundingClientRect();
-    const total = r.height - window.innerHeight;
-    const P = clamp(-r.top / total, 0, 1);
-    const f = P * CH.length;
-    const idx = Math.min(CH.length - 1, Math.floor(f));
-    const local = P >= 1 ? 1 : f - idx;
-    setChapter(idx);
-    const pl = players[CH[idx]];
-    if (pl) { pl.load(); pl.show(reduce ? 1 : local / 0.85); }
-    story.setTarget(smooth(clamp(local / 0.8, 0, 1)));
-  }
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(storyUpdate); } }, { passive: true });
-  window.addEventListener('resize', storyUpdate);
-  storyUpdate();
-  if (reduce) story.settle(0.9, 360);
 
-  window.__fields = { hero, story };
+  hero.hud = s => { if (cur && cur.kind === 'canvas') hudData.textContent = s; };
+  words[0].addEventListener('click', () => { if (si !== 0) go(0); });
+  window.addEventListener('resize', () => { if (cur) layout(cur); });
+  if (reduce) {
+    hero.setScene('crack'); hero.settle(0.9, 360); hudIndex.textContent = '01'; hudName.textContent = 'Rupture';
+    words[0].setAttribute('aria-pressed', 'true');
+  } else {
+    go(0);
+  }
+  window.__fields = { hero };
 })();

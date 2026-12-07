@@ -29,15 +29,22 @@
 <main id="top">
   <section class="hero" id="hero">
     <canvas id="field" aria-hidden="true"></canvas>
+    <div class="hero-media" id="hero-media">
+      <figure id="m-cav"><div class="mw"><img src="images/cavitation/f00.webp" alt="Three simulations of cavities opening inside a disk of rubber pulled between rigid plates" width="1500" height="519" decoding="async"><figcaption class="hcap"><span>H = 0.61 mm</span><span>H = 1.8 mm</span><span>H = 3.7 mm</span></figcaption></div></figure>
+      <figure id="m-sim"><div class="mw"><img src="images/puncture/f00.webp" alt="Simulation of an indenter pushing into a soft gel and a crack growing ahead of it" width="843" height="426" decoding="async"></div></figure>
+      <figure id="m-vid"><div class="mw"><video muted playsinline preload="none" aria-label="Phase-field fracture simulations: a thermal shock slab and a dynamically branching crack"></video></div></figure>
+    </div>
     <div class="shade" aria-hidden="true"></div>
+
+    <div class="hero-note" id="hero-note" aria-live="polite"><h3></h3><p></p></div>
 
     <div class="hero-copy">
       <p class="eyebrow">Kumar Research Group &middot; Georgia Tech &middot; Midtown Atlanta</p>
       <h1 class="headline" aria-label="Rupture, flow, and form.">
         <button class="word" data-scene="0" aria-pressed="true">Rupture</button><span class="p">,</span>
-        <button class="word" data-scene="1" aria-pressed="false">flow</button><span class="p">,</span>
+        <button class="word" data-scene="1" aria-pressed="false" disabled>flow</button><span class="p">,</span>
         <span class="and">and</span>
-        <button class="word" data-scene="2" aria-pressed="false">form</button><span class="p">.</span>
+        <button class="word" data-scene="2" aria-pressed="false" disabled>form</button><span class="p">.</span>
       </h1>
       <p class="sub">Theory, simulation, and new computing for the mechanics of complex matter.</p>
     </div>
@@ -57,29 +64,7 @@
     </div>
   </section>
 
-  <section class="story" id="story" aria-label="One material, many behaviors">
-    <div class="pin">
-      <canvas id="story-field" aria-hidden="true"></canvas>
-      <div class="shade shade2" aria-hidden="true"></div>
-      <div class="sim" id="cav"><img src="images/cavitation/f00.webp" alt="Three simulations of cavities opening inside a disk of rubber pulled between rigid plates, one with many cavities, one with several, one with a single cavity" width="1500" height="519" decoding="async"><div class="sim-cap"><span>H = 0.61 mm</span><span>H = 1.8 mm</span><span>H = 3.7 mm</span></div></div>
-      <div class="sim" id="sim"><img src="images/puncture/f00.webp" alt="Simulation of an indenter pushing into a soft gel and a crack growing ahead of it" width="843" height="426" decoding="async"></div>
-      <div class="story-copy">
-        <p class="label">One continuum, many behaviors</p>
-        <div class="chapters">
-          <article class="chapter on"><h3>It stretches.</h3><p>Soft solids can stretch several times their length before they give. Describing that takes nonlinear continuum theory.</p><a class="tag" href="research.html#soft">Soft materials</a></article>
-          <article class="chapter" inert><h3>A cavity pops open.</h3><p>Pull on a thin disk of rubber bonded between two rigid plates, as in the classic poker-chip test, and voids suddenly open inside it. We work out when <a href="research.html#soft">cavitation</a> sets in, where, and why. Each disk here is a simulation at its own stretch, with damage shown in gold.</p><p class="ref">Simulations from <a href="publications.html#poker-chip-gent">Kumar and Lopez-Pamies, J. Mech. Phys. Solids (2021)</a> and <a href="publications.html#poker-chip-synthetic">Kamarei, Kumar and Lopez-Pamies, J. Mech. Phys. Solids (2024)</a>.</p><a class="tag" href="research.html#soft">Cavitation</a></article>
-          <article class="chapter" inert><h3>It grows and remodels.</h3><p><a href="research.html#tissue">Living tissue</a> adds mass, reorganizes, and builds up internal stress as it grows. We model it with the geometry of growth.</p><a class="tag" href="research.html#tissue">Growth and remodeling</a></article>
-          <article class="chapter" inert><h3>It cracks.</h3><p>Push an indenter into a soft gel and a crack runs ahead of it, with damage (gold) concentrated at the tip. This is one of our finite-element simulations of <a href="research.html#soft">puncture</a>. From injury to glacier ice, we develop the theory of how <a href="research.html#fracture">fracture</a> begins and spreads, and we compute it.</p><a class="tag" href="research.html#fracture">Fracture</a> <a class="tag" href="research.html#soft">Puncture</a></article>
-        </div>
-      </div>
-      <ol class="rail" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
-      <div class="hud story-hud" aria-hidden="true">
-        <div class="hud-l"><span id="story-index">01</span><span id="story-name">Stretch</span></div>
-        <div class="hud-m" id="story-data"></div>
-        <div class="hud-r">Scroll to change the material's behavior</div>
-      </div>
-    </div>
-  </section>
+
 
   <section class="systems" id="research">
     <div class="wrap">

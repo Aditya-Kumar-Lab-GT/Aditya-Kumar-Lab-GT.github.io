@@ -78,3 +78,12 @@
 .contrib .dots.sub li{counter-increment:none;border:0;padding:0 0 10px 22px;font-size:15px;line-height:1.6}
 .contrib .dots.sub li:before{content:"";position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.75;font:inherit}
 .contrib .dots.sub li b{font-weight:500}
+.r-spons{padding-top:clamp(70px,9vw,110px);padding-bottom:clamp(60px,8vw,100px);margin-top:clamp(50px,7vw,90px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sp-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sp-logos li{background:#fff;border-radius:4px;height:110px;display:flex;align-items:center;justify-content:center;padding:18px 22px}
+.sp-logos img{max-height:100%;max-width:100%;object-fit:contain;display:block}
+.sp-logos .nsf{padding:10px}
+.sp-logos .rbi{flex-direction:column;gap:7px;padding:14px}
+.sp-logos .rbi img{height:30px;width:auto;max-width:100%;flex:none}
+.sp-logos .rbi span{font:500 12px/1.2 var(--sans,Inter,sans-serif);color:#003057;text-align:center;letter-spacing:.01em}
+@media (max-width:860px){.sp-logos{grid-template-columns:1fr 1fr}.sp-logos li{height:96px}}

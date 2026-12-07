@@ -2,7 +2,7 @@
 .t-hero{padding-bottom:26px}
 
 /* sticky index */
-.r-index{position:sticky;top:61px;z-index:8;background:rgba(4,17,29,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+.r-index{position:sticky;top:var(--nav-h,61px);z-index:8;background:rgba(4,17,29,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
 .r-index .wrap{display:flex;gap:6px 26px;overflow-x:auto;scrollbar-width:none;padding-top:14px;padding-bottom:14px}
 .r-index .wrap::-webkit-scrollbar{display:none}
 .r-index a{flex:none;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);transition:color .2s;white-space:nowrap}
@@ -15,7 +15,7 @@
 .r-lede.sm{font-size:clamp(18px,1.9vw,24px);max-width:900px}
 
 /* area */
-.area{display:grid;grid-template-columns:minmax(250px,360px) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding-top:clamp(70px,9vw,120px);padding-bottom:20px;border-top:1px solid var(--line);margin-top:clamp(50px,7vw,90px);scroll-margin-top:100px}
+.area{display:grid;grid-template-columns:minmax(250px,360px) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding-top:clamp(70px,9vw,120px);padding-bottom:20px;border-top:1px solid var(--line);margin-top:clamp(50px,7vw,90px);scroll-margin-top:calc(var(--nav-h,61px) + 46px)}
 .area:nth-of-type(1){margin-top:50px}
 .a-side{position:sticky;top:120px;align-self:start}
 .a-n{font:400 12px var(--mono);letter-spacing:.14em;color:var(--gold);margin:0 0 14px}
@@ -71,16 +71,10 @@
   .rp a{grid-template-columns:72px 1fr}
   .rp .th{width:72px}
   .contrib li{padding-left:34px}
-  .r-index{top:57px}
+  .r-index{top:var(--nav-h,78px)}
 }
 
 .contrib .dots.sub{margin:12px 0 6px;padding:0;list-style:none}
 .contrib .dots.sub li{counter-increment:none;border:0;padding:0 0 10px 22px;font-size:15px;line-height:1.6}
 .contrib .dots.sub li:before{content:"";position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.75;font:inherit}
 .contrib .dots.sub li b{font-weight:500}
-@media (max-width:700px){
-  .r-index{position:static}
-  .r-index .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;overflow:visible}
-  .r-index a{white-space:normal;font-size:10.5px;line-height:1.4;display:flex}
-  .r-index a span{flex:none}
-}

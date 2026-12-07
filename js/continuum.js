@@ -505,15 +505,30 @@
       right: probe }
   ];
   let si = -1, token = 0, heroVisible = true, cur = null;
+  /* progress bar: one segment per scene, clickable, filling as each plays */
+  const prog = document.createElement('div');
+  prog.className = 'hero-prog';
+  prog.setAttribute('role', 'group'); prog.setAttribute('aria-label', 'Choose a simulation');
+  const segs = STEPS.map((st, k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'seg'; b.title = st.name; b.setAttribute('aria-label', st.name);
+    b.innerHTML = '<i></i>';
+    b.addEventListener('click', () => { if (k !== si) go(k); });
+    prog.appendChild(b); return b;
+  });
+  heroEl.querySelector('.hud').insertBefore(prog, heroEl.querySelector('.hud').firstChild);
+  function setProg(i, p) {
+    segs.forEach((s, k) => { s.style.setProperty('--f', k < i ? 1 : (k === i ? p : 0)); s.classList.toggle('cur', k === i); });
+  }
   new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; if (cur && cur.kind === 'video') { if (heroVisible) vid.play().catch(() => {}); else vid.pause(); } }, { threshold: 0 }).observe(heroEl);
 
-  function layout(step) {
-    const showNote = !!step.title;
-    const noteH = showNote ? note.offsetHeight : 0;
-    const top = showNote ? 96 + noteH + 14 : 96;
-    const bottom = heroCopy.offsetHeight + 96 + 24;
+  function layout() {
+    const H = heroEl.clientHeight, small = window.innerWidth <= 1200;
+    let top, bottom;
+    if (small) { top = 84 + (cur && cur.title ? note.offsetHeight + 10 : 0); bottom = heroCopy.offsetHeight + 96 + 14; }
+    else { top = 84; bottom = 96 + Math.round(heroCopy.offsetHeight * 0.55) + 16; }
     media.style.setProperty('--media-top', top + 'px');
-    media.style.setProperty('--media-h', Math.max(120, heroEl.clientHeight - top - bottom) + 'px');
+    media.style.setProperty('--media-h', Math.max(120, H - top - bottom) + 'px');
   }
   function setNote(step) {
     note.classList.remove('on');
@@ -536,14 +551,21 @@
     heroField.style.opacity = '0';
     hudIndex.textContent = '0' + (i + 1); hudName.textContent = step.name;
     hudRight.innerHTML = step.right; hudData.textContent = '';
-    words.forEach((w, k) => w.setAttribute('aria-pressed', k === step.word ? 'true' : 'false'));
-    setNote(step); layout(step);
+    setProg(i, 0); setNote(step); layout();
     setTimeout(() => {
       if (tok !== token) return;
       if (step.title) note.classList.add('on');
       if (step.kind === 'canvas') {
         hero.setScene(step.scene); heroField.style.opacity = '1'; hero.hold = false;
         hero.setAuto({ order: [step.scene], dur: [step.dur], i: 0, onEnd: () => { if (tok === token) next(); } });
+        let pe = 0, pl0 = performance.now();
+        const pl = now => {
+          if (tok !== token) return;
+          requestAnimationFrame(pl);
+          const dt = Math.min(now - pl0, 60); pl0 = now;
+          if (heroVisible && !document.hidden) { pe += dt / 1000; setProg(i, Math.min(1, pe / step.dur)); }
+        };
+        requestAnimationFrame(pl);
       } else if (step.kind === 'frames') {
         hero.hold = true;
         const imgs = frameImgs(step), el = figs[step.fig].querySelector('img');
@@ -556,7 +578,7 @@
           if (!heroVisible || document.hidden) return;
           el_t += dt / 1000;
           const f = Math.min(1, el_t / (step.secs * 0.85)), k = Math.round(f * (step.n - 1));
-          hudData.textContent = step.label(f);
+          hudData.textContent = step.label(f); setProg(i, Math.min(1, el_t / step.secs));
           if (k !== k0) { k0 = k; el.src = imgs[k].src; }
           if (el_t > step.secs) { token++; next(); }
         };
@@ -569,6 +591,7 @@
           vid.src = step.clips[c].src; hudData.textContent = step.clips[c].cap;
           vid.play().then(() => figs.vid.classList.add('on')).catch(() => next());
         };
+        vid.ontimeupdate = () => { if (tok === token) setProg(i, (c + vid.currentTime / (vid.duration || 1)) / step.clips.length); };
         vid.onended = () => { if (tok !== token) return; c++; if (c >= step.clips.length) next(); else play(); };
         play();
       }
@@ -577,7 +600,7 @@
 
   hero.hud = s => { if (cur && cur.kind === 'canvas') hudData.textContent = s; };
   words[0].addEventListener('click', () => { if (si !== 0) go(0); });
-  window.addEventListener('resize', () => { if (cur) layout(cur); });
+  window.addEventListener('resize', () => { if (cur) layout(); });
   if (reduce) {
     hero.setScene('crack'); hero.settle(0.9, 360); hudIndex.textContent = '01'; hudName.textContent = 'Rupture';
     words[0].setAttribute('aria-pressed', 'true');

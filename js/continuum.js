@@ -276,10 +276,13 @@
        closed ring is residually stressed (inner wall compressed, outer wall stretched). Cutting
        the wall releases that stress and the ring springs open by its opening angle. */
     let aG = 0, aS = 0, aCut = 0;
-    const ALPHA = 2.1, BETA0 = 0.78;
+    const ALPHA = 2.1, BETA0 = 1.05;
+    /* fibres hold their angle while the wall thickens, then swing toward the circumferential direction */
+    const fibreAngle = () => BETA0 * (1 - 0.88 * smooth(clamp((aG - 0.25) / 0.75, 0, 1)));
+    /* residual-stress colours: compression cyan-blue, tension amber, stress-free muted slate */
     const lamColor = (l, a) => {
-      const q = clamp((l - 1) / 0.3, -1, 1), c0 = [206, 218, 238];
-      const c1 = q < 0 ? [86, 132, 205] : [234, 170, 0], m = Math.abs(q);
+      const q = clamp((l - 1) / (l < 1 ? 0.12 : 0.06), -1, 1), c0 = [96, 112, 136];
+      const c1 = q < 0 ? [64, 170, 255] : [255, 160, 40], m = Math.pow(Math.abs(q), 0.75);
       return 'rgba(' + ((c0[0] + (c1[0] - c0[0]) * m) | 0) + ',' + ((c0[1] + (c1[1] - c0[1]) * m) | 0) + ',' + ((c0[2] + (c1[2] - c0[2]) * m) | 0) + ',' + a + ')';
     };
     function arteryGeom() {
@@ -297,7 +300,7 @@
       ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
       const u = Math.min(H * 0.115, W * 0.1), cx = W * (W < 760 ? 0.5 : 0.55), cy = Math.max(H * (W < 760 ? 0.32 : 0.37), 96 + 2.2 * u);
       const G = arteryGeom(), a0 = Math.PI / 2, A = a0 - G.psi / 2, Bn = a0 + G.psi / 2;
-      const NR = 11, beta = BETA0 * (1 - 0.8 * G.th);
+      const NR = 11, beta = fibreAngle();
       /* lumen */
       const rl = G.rho(G.Ri) * u;
       ctx.beginPath(); ctx.arc(cx, cy, rl, A, Bn);
@@ -312,24 +315,29 @@
       }
       ctx.strokeStyle = 'rgba(100,140,210,0.14)'; ctx.lineWidth = 1; ctx.stroke();
       /* rings, coloured by circumferential stretch relative to the stress-free (open) shape */
-      for (let j = 0; j <= NR; j++) {
-        const R = G.Ri + G.t * (j / NR), rr = G.rho(R) * u, col = lamColor(G.lam(R), 0.95);
-        ctx.beginPath(); ctx.arc(cx, cy, rr, A, Bn);
-        ctx.strokeStyle = col; ctx.lineWidth = j === NR && aG < 1 ? 2.4 : 1.2; ctx.stroke();
+      for (let j = 0; j < NR; j++) {
+        const r0 = G.rho(G.Ri + G.t * (j / NR)) * u, r1 = G.rho(G.Ri + G.t * ((j + 1) / NR)) * u;
+        ctx.beginPath(); ctx.arc(cx, cy, r1, A, Bn); ctx.arc(cx, cy, r0, Bn, A, true); ctx.closePath();
+        ctx.fillStyle = lamColor(G.lam(G.Ri + G.t * ((j + 0.5) / NR)), 0.34); ctx.fill();
       }
-      /* collagen fibres: two families that rotate toward the circumferential direction */
-      const nf = 44;
-      for (let l = 0; l < NR; l++) {
-        const R = G.Ri + G.t * ((l + 0.5) / NR), rr = G.rho(R) * u, sg = l % 2 ? 1 : -1;
-        const len = Math.min(0.14 * u, 0.5 * (G.t / NR) * u / Math.max(0.2, Math.sin(Math.abs(beta))));
+      for (let j = 0; j <= NR; j++) {
+        const R = G.Ri + G.t * (j / NR), rr = G.rho(R) * u, col = lamColor(G.lam(R), 0.75);
+        ctx.beginPath(); ctx.arc(cx, cy, rr, A, Bn);
+        ctx.strokeStyle = col; ctx.lineWidth = j === NR && aG < 1 ? 2 : 0.9; ctx.stroke();
+      }
+      /* collagen fibres: one family that rotates toward the circumferential direction */
+      const nf = 26;
+      for (let l = 0; l < NR; l += 2) {
+        const R = G.Ri + G.t * ((l + 0.5) / NR), rr = G.rho(R) * u, sg = 1;
+        const len = Math.min(0.13 * u, 0.85 * (G.t / NR) * u / Math.max(0.22, Math.sin(Math.abs(beta))));
         ctx.beginPath();
         for (let m = 0; m < nf; m++) {
-          const ph = A + (Bn - A) * ((m + 0.5 + (l % 2) * 0.5) / nf);
+          const ph = A + (Bn - A) * ((m + 0.5 + (l % 4 ? 0.5 : 0)) / nf);
           const dx = Math.cos(ph + Math.PI / 2 + sg * beta) * len, dy = Math.sin(ph + Math.PI / 2 + sg * beta) * len;
           const px = cx + Math.cos(ph) * rr, py = cy + Math.sin(ph) * rr;
           ctx.moveTo(px - dx, py - dy); ctx.lineTo(px + dx, py + dy);
         }
-        ctx.strokeStyle = lamColor(G.lam(R), 0.55); ctx.lineWidth = 1.1; ctx.stroke();
+        ctx.strokeStyle = 'rgba(236,224,196,0.92)'; ctx.lineWidth = 1.5; ctx.stroke();
       }
       /* the cut */
       if (aCut > 0 || aS > 0) {
@@ -431,7 +439,7 @@
         },
         draw() { arteryDraw(); },
         hud() {
-          const G = arteryGeom(), b = Math.round(BETA0 * (1 - 0.8 * G.th) * 57.3);
+          const G = arteryGeom(), b = Math.round(fibreAngle() * 57.3);
           return aS > 0 ? 'Wall cut · Opening angle ' + Math.round(G.al * aS * 57.3) + '\u00b0'
             : 'Growth \u03b8 ' + (1 + 1.4 * G.th).toFixed(2) + ' · Fiber angle ' + b + '\u00b0 · Wall t/R ' + (G.t / G.Ri).toFixed(2);
         }

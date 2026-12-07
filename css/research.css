@@ -78,3 +78,9 @@
 .contrib .dots.sub li{counter-increment:none;border:0;padding:0 0 10px 22px;font-size:15px;line-height:1.6}
 .contrib .dots.sub li:before{content:"";position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.75;font:inherit}
 .contrib .dots.sub li b{font-weight:500}
+@media (max-width:700px){
+  .r-index{position:static}
+  .r-index .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;overflow:visible}
+  .r-index a{white-space:normal;font-size:10.5px;line-height:1.4;display:flex}
+  .r-index a span{flex:none}
+}

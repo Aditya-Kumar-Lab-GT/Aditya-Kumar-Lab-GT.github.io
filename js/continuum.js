@@ -295,7 +295,7 @@
     function arteryDraw() {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
-      const u = Math.min(H * 0.115, W * 0.1), cx = W * (W < 760 ? 0.5 : 0.6), cy = H * (W < 760 ? 0.3 : 0.33);
+      const u = Math.min(H * 0.115, W * 0.1), cx = W * (W < 760 ? 0.5 : 0.55), cy = Math.max(H * (W < 760 ? 0.32 : 0.37), 96 + 2.2 * u);
       const G = arteryGeom(), a0 = Math.PI / 2, A = a0 - G.psi / 2, Bn = a0 + G.psi / 2;
       const NR = 11, beta = BETA0 * (1 - 0.8 * G.th);
       /* lumen */
@@ -562,7 +562,7 @@
   const figs = { cav: document.getElementById('m-cav'), sim: document.getElementById('m-sim'), vid: document.getElementById('m-vid') };
   const link = (h, t) => '<a href="' + h + '">' + t + '</a>';
   const STEPS = [
-    { name: 'Rupture', kind: 'canvas', scene: 'crack', dur: 9.5, word: 0, right: '' },
+    { name: 'Rupture', kind: 'canvas', scene: 'crack', dur: 5, word: 0, right: '' },
     { name: 'Cavitation', kind: 'frames', fig: 'cav', dir: 'images/cavitation', n: 40, secs: 9, word: 0,
       label: () => 'Three simulations · stretch increasing',
       title: 'A cavity pops open.',

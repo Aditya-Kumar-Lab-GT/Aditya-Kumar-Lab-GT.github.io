@@ -273,8 +273,6 @@
 
     /* ---------- scenes ---------- */
     let flowObs = { x: 0, y: 0 };
-    let needleX = 0, needleY = 0, needleR = 12;
-    let cvx = 0, cvy = 0;
 
     const scenes = {
       /* a notched plate pulled apart */
@@ -383,98 +381,16 @@
         hud() { return 'Stretch ' + (1 + 0.104 * smooth(pE)).toFixed(2) + ' · Peak bond stretch ' + peak.toFixed(2); }
       },
 
-      /* a void nucleates and pops open under equibiaxial tension */
-      cavity: {
-        irr: true,
-        init() {
-          latticeReset();
-          cvx = W * 0.68; cvy = H * 0.45;
-          const Rb = Math.min(W, H) * 0.3;
-          for (let b = 0; b < B; b++) {
-            const a = ba[b], c = bb[b];
-            const mx = (x0[a] + x0[c]) / 2 - cvx, my = (y0[a] + y0[c]) / 2 - cvy;
-            const d = Math.hypot(mx, my);
-            bThr[b] = d < Rb ? bThr0[b] * 0.99 : 1e9;
-            if (d < S * 1.4) bBroken[b] = 1;
-          }
-          for (let i = 0; i < N; i++) {
-            const r = (i / cols) | 0, c = i % cols;
-            if (r < 2 || r >= rows - 2 || c < 2 || c >= cols - 2) fixed[i] = 3;
-          }
-        },
-        step(p) {
-          const e = 0.066 * smooth(p);
-          for (let i = 0; i < N; i++) {
-            if (fixed[i] === 3) { x[i] = cvx + (x0[i] - cvx) * (1 + e); y[i] = cvy + (y0[i] - cvy) * (1 + e); }
-          }
-          peak = 0;
-          for (let s = 0; s < 3; s++) {
-            fx.fill(0); fy.fill(0);
-            springs(0.2, true);
-            for (let i = 0; i < N; i++) { fx[i] += (x0[i] - x[i]) * 0.0004; fy[i] += (y0[i] - y[i]) * 0.0004; }
-            if (s === 0) probe(0.25, 70);
-            integrate(0.985);
-          }
-        },
-        draw() { drawLattice((b, st) => (st - 1) / (bThr0[b] - 1)); drawHeat(); },
-        hud() { return 'Void bonds ' + fmt(broken) + ' · Peak stretch ' + peak.toFixed(2); }
-      },
-
-      /* a needle punctures the material */
-      needle: {
-        irr: true,
-        rate: 0.0035,
-        init() {
-          latticeReset();
-          needleY = H * 0.46; needleR = S * 1.7;
-          for (let b = 0; b < B; b++) {
-            const a = ba[b], c = bb[b];
-            bThr[b] = Math.abs((y0[a] + y0[c]) / 2 - needleY) < H * 0.075 ? 2.6 + (bThr0[b] - 1.11) * 12 : 1e9;
-          }
-          for (let i = 0; i < N; i++) {
-            const r = (i / cols) | 0, c = i % cols;
-            if (r < 2 || r >= rows - 2 || c < 2) fixed[i] = 3;
-          }
-          needleX = W + 60;
-        },
-        step(p) {
-          needleX = (W + 60) - smooth(p) * (W + 60 - W * 0.4);
-          const R = needleR, R2 = R * R;
-          peak = 0;
-          for (let s = 0; s < 3; s++) {
-            fx.fill(0); fy.fill(0);
-            springs(0.2, true);
-            for (let i = 0; i < N; i++) { fx[i] += (x0[i] - x[i]) * 0.0004; fy[i] += (y0[i] - y[i]) * 0.0004; }
-            if (s === 0) probe(0.2, 60);
-            for (let i = 0; i < N; i++) {
-              if (fixed[i] === 3) continue;
-              if (x[i] >= needleX) {
-                const dy = y[i] - needleY;
-                if (Math.abs(dy) < R) y[i] = needleY + (dy >= 0 ? R : -R);
-              } else {
-                const dx = x[i] - needleX, dy = y[i] - needleY, d2 = dx * dx + dy * dy;
-                if (d2 < R2) { const d = Math.sqrt(d2) || 1; x[i] = needleX + (dx / d) * R; y[i] = needleY + (dy / d) * R; }
-              }
-            }
-            integrate(0.985);
-          }
-        },
-        draw() {
-          drawLattice((b, st) => (st - 1) / 0.9);
-          drawHeat();
-          const R = needleR, tx = needleX;
-          ctx.fillStyle = 'rgba(232,238,247,0.96)';
-          ctx.beginPath();
-          ctx.moveTo(tx - R * 1.1, needleY);
-          ctx.lineTo(tx + R * 0.4, needleY - R * 0.62);
-          ctx.lineTo(W + 120, needleY - R * 0.62);
-          ctx.lineTo(W + 120, needleY + R * 0.62);
-          ctx.lineTo(tx + R * 0.4, needleY + R * 0.62);
-          ctx.closePath(); ctx.fill();
-        },
-        hud() { return 'Penetration ' + Math.round(clamp((W + 60 - needleX) / (W + 60 - W * 0.4), 0, 1) * 100) + '% · Bonds cut ' + fmt(broken); }
+      /* the cavitation and puncture chapters show recorded simulations as page images; the canvas is just blanked */
+      sim: {
+        irr: false,
+        init() {},
+        step() {},
+        draw() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#04111d'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore(); },
+        hud() { return self.simText || ''; }
       }
     };
+    scenes.cav = scenes.sim;
 
     /* ---------- control ---------- */
     function setScene(name) {
@@ -577,22 +493,46 @@
   /* ---------- scroll story ---------- */
   const storyEl = document.getElementById('story');
   const story = createField(document.getElementById('story-field'), storyEl.querySelector('.pin'));
-  const CH = ['gel', 'cavity', 'growth', 'crack', 'needle'];
+  const CH = ['gel', 'cav', 'growth', 'sim'];
+
+  /* the cavitation and puncture chapters play recorded finite-element runs: frames are scrubbed by scroll */
+  function framePlayer(id, dir, n, label) {
+    const el = document.getElementById(id), img = el.querySelector('img');
+    const frames = [];
+    let k0 = -1, loaded = false;
+    const url = k => dir + '/f' + String(k).padStart(2, '0') + '.webp';
+    return {
+      el,
+      load() { if (loaded) return; loaded = true; for (let k = 0; k < n; k++) { const im = new Image(); im.src = url(k); frames.push(im); } },
+      show(frac) {
+        const k = Math.round(clamp(frac, 0, 1) * (n - 1));
+        story.simText = label(k / (n - 1));
+        if (k === k0) return;
+        k0 = k; img.src = frames[k] ? frames[k].src : url(k);
+      }
+    };
+  }
+  const players = {
+    cav: framePlayer('cav', 'images/cavitation', 40, () => 'Three simulations · stretch increasing'),
+    sim: framePlayer('sim', 'images/puncture', 49, f => 'Indenter depth ' + (0.05 + 9.51 * f).toFixed(1) + ' mm')
+  };
+  new IntersectionObserver(es => { if (es[0].isIntersecting) Object.values(players).forEach(p => p.load()); }, { rootMargin: '1800px 0px' }).observe(storyEl);
   const chapters = [...storyEl.querySelectorAll('.chapter')];
   const ticks = [...storyEl.querySelectorAll('.rail li')];
   const sIndex = document.getElementById('story-index');
   const sName = document.getElementById('story-name');
   const sData = document.getElementById('story-data');
-  const CNAMES = ['Stretch', 'Cavitation', 'Growth and remodeling', 'Fracture', 'Puncture'];
+  const CNAMES = ['Stretch', 'Cavitation', 'Growth and remodeling', 'Fracture'];
   story.hud = s => { sData.textContent = s; };
   story.setScene('gel');
   let cur = 0;
   function setChapter(i) {
     if (i === cur) return;
     cur = i;
-    chapters.forEach((c, k) => c.classList.toggle('on', k === i));
+    chapters.forEach((c, k) => { c.classList.toggle('on', k === i); c.inert = k !== i; });
     ticks.forEach((t, k) => t.classList.toggle('on', k === i));
     sIndex.textContent = '0' + (i + 1); sName.textContent = CNAMES[i];
+    Object.keys(players).forEach(k => players[k].el.classList.toggle('on', CH[i] === k));
     if (reduce) { story.setScene(CH[i]); story.settle(0.9, 360); } else story.fadeTo(CH[i]);
   }
   let ticking = false;
@@ -605,6 +545,8 @@
     const idx = Math.min(CH.length - 1, Math.floor(f));
     const local = P >= 1 ? 1 : f - idx;
     setChapter(idx);
+    const pl = players[CH[idx]];
+    if (pl) { pl.load(); pl.show(reduce ? 1 : local / 0.85); }
     story.setTarget(smooth(clamp(local / 0.8, 0, 1)));
   }
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(storyUpdate); } }, { passive: true });

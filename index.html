@@ -52,7 +52,7 @@
   <section class="intro" id="about">
     <div class="wrap">
       <p class="label">What we do</p>
-      <p class="lede">We study how matter responds when it is pushed: how <em>soft solids stretch and cavitate</em>, how <em>living tissue grows and remodels</em>, and how cracks begin in materials from polymers to metals to concrete to <em>glacier ice</em>. Our group builds the theory that explains these behaviors and the computational methods that predict them, from adaptive finite elements to <em>entirely new computational approaches</em>. We work where continuum mechanics, mathematics, and computing meet. The group is based at <em>Georgia Tech</em>, and our research is supported by several sponsors, including an <em>NSF CAREER award</em>.</p>
+      <p class="lede">We study how matter responds when it is pushed: how <em><a href="research.html#soft">soft solids stretch and cavitate</a></em>, how <em><a href="research.html#tissue">living tissue grows and remodels</a></em>, and how cracks begin in materials from polymers to metals to concrete to <em><a href="research.html#ice">glacier ice</a></em>. Our group builds the theory that explains these behaviors and the computational methods that predict them, from adaptive finite elements to <em><a href="research.html#computing">entirely new computational approaches</a></em>. We work where continuum mechanics, mathematics, and computing meet. The group is based at <em>Georgia Tech</em>, and our research is supported by several sponsors, including an <em>NSF CAREER award</em>.</p>
       <p class="links"><a href="research.html">Explore the research <span aria-hidden="true">&rarr;</span></a><a href="join.html">Join the group <span aria-hidden="true">&rarr;</span></a><a href="https://github.com/Aditya-Kumar-Lab-GT">Code on GitHub <span aria-hidden="true">&rarr;</span></a></p>
     </div>
   </section>
@@ -61,17 +61,18 @@
     <div class="pin">
       <canvas id="story-field" aria-hidden="true"></canvas>
       <div class="shade shade2" aria-hidden="true"></div>
+      <div class="sim" id="cav"><img src="images/cavitation/f00.webp" alt="Three simulations of cavities opening inside a disk of rubber pulled between rigid plates, one with many cavities, one with several, one with a single cavity" width="1500" height="519" decoding="async"><div class="sim-cap"><span>H = 0.61 mm</span><span>H = 1.8 mm</span><span>H = 3.7 mm</span></div></div>
+      <div class="sim" id="sim"><img src="images/puncture/f00.webp" alt="Simulation of an indenter pushing into a soft gel and a crack growing ahead of it" width="843" height="426" decoding="async"></div>
       <div class="story-copy">
         <p class="label">One continuum, many behaviors</p>
         <div class="chapters">
-          <article class="chapter on"><h3>It stretches.</h3><p>Soft solids can stretch several times their length before they give. Describing that takes nonlinear continuum theory.</p><span class="tag">Soft materials</span></article>
-          <article class="chapter"><h3>A cavity pops open.</h3><p>Under tension, a microscopic flaw in a soft solid can suddenly balloon into a void. We work out when, and why.</p><span class="tag">Cavitation</span></article>
-          <article class="chapter"><h3>It grows and remodels.</h3><p>Living tissue adds mass, reorganizes, and builds up internal stress as it grows. We model it with the geometry of growth.</p><span class="tag">Growth and remodeling</span></article>
-          <article class="chapter"><h3>It cracks.</h3><p>From glacier ice to engineered solids, we develop the theory of how fracture begins and spreads, and we compute it.</p><span class="tag">Fracture theory</span></article>
-          <article class="chapter"><h3>A needle punctures it.</h3><p>Puncture of soft materials is where theory meets surgery, injury, and robotics. It is a growing focus of the group.</p><span class="tag">Puncture mechanics</span></article>
+          <article class="chapter on"><h3>It stretches.</h3><p>Soft solids can stretch several times their length before they give. Describing that takes nonlinear continuum theory.</p><a class="tag" href="research.html#soft">Soft materials</a></article>
+          <article class="chapter" inert><h3>A cavity pops open.</h3><p>Pull on a thin disk of rubber bonded between two rigid plates, as in the classic poker-chip test, and voids suddenly open inside it. We work out when <a href="research.html#soft">cavitation</a> sets in, where, and why. Each disk here is a simulation at its own stretch, with damage shown in gold.</p><p class="ref">Simulations from <a href="publications.html#poker-chip-gent">Kumar and Lopez-Pamies, J. Mech. Phys. Solids (2021)</a> and <a href="publications.html#poker-chip-synthetic">Kamarei, Kumar and Lopez-Pamies, J. Mech. Phys. Solids (2024)</a>.</p><a class="tag" href="research.html#soft">Cavitation</a></article>
+          <article class="chapter" inert><h3>It grows and remodels.</h3><p><a href="research.html#tissue">Living tissue</a> adds mass, reorganizes, and builds up internal stress as it grows. We model it with the geometry of growth.</p><a class="tag" href="research.html#tissue">Growth and remodeling</a></article>
+          <article class="chapter" inert><h3>It cracks.</h3><p>Push an indenter into a soft gel and a crack runs ahead of it, with damage (gold) concentrated at the tip. This is one of our finite-element simulations of <a href="research.html#soft">puncture</a>. From injury to glacier ice, we develop the theory of how <a href="research.html#fracture">fracture</a> begins and spreads, and we compute it.</p><a class="tag" href="research.html#fracture">Fracture</a> <a class="tag" href="research.html#soft">Puncture</a></article>
         </div>
       </div>
-      <ol class="rail" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li></ol>
+      <ol class="rail" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
       <div class="hud story-hud" aria-hidden="true">
         <div class="hud-l"><span id="story-index">01</span><span id="story-name">Stretch</span></div>
         <div class="hud-m" id="story-data"></div>

@@ -1,0 +1,616 @@
+(() => {
+  'use strict';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BG = '#04111d';
+  const K = 9;
+  const TAU = Math.PI * 2;
+  const smooth = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* colour ramp: navy-blue to gold */
+  const stops = [
+    [86, 132, 205, 0.46],
+    [150, 186, 238, 0.66],
+    [218, 226, 240, 0.82],
+    [234, 170, 0, 0.95],
+    [255, 226, 140, 1.0]
+  ];
+  const ramp = [];
+  for (let k = 0; k < K; k++) {
+    const t = (k / (K - 1)) * (stops.length - 1);
+    const i = Math.min(stops.length - 2, Math.floor(t));
+    const f = t - i;
+    const c = stops[i].map((v, j) => v + (stops[i + 1][j] - v) * f);
+    ramp.push('rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + c[3].toFixed(2) + ')');
+  }
+  const bucketOf = v => (v < 0.02 ? 0 : clamp(Math.floor(v * (K - 1) * 0.9) + 1, 0, K - 1));
+
+  function createField(cv, host) {
+    const ctx = cv.getContext('2d', { alpha: false });
+    let W = 0, H = 0, DPR = 1, S = 20, rh = 17, cols = 0, rows = 0, N = 0, B = 0;
+    let x, y, vx, vy, x0, y0, fx, fy, fixed, heat;
+    let ba, bb, bL, bL0, bThr, bThr0, bBroken, bBucket, bLen;
+    let broken = 0, peak = 0, frames = 0;
+    let pT = 0, pE = 0;
+    let sc = null, scName = '';
+    let switching = false, visible = true, running = true;
+    let auto = null;
+    const mouse = { x: -9999, y: -9999, last: -1e9, inside: false };
+    const self = { hud: null };
+
+    /* ---------- lattice ---------- */
+    function buildLattice() {
+      S = Math.max(15, Math.min(26, W / 64));
+      rh = S * 0.8660254;
+      cols = Math.ceil(W / S) + 3; rows = Math.ceil(H / rh) + 3;
+      N = cols * rows;
+      x = new Float32Array(N); y = new Float32Array(N);
+      vx = new Float32Array(N); vy = new Float32Array(N);
+      x0 = new Float32Array(N); y0 = new Float32Array(N);
+      fx = new Float32Array(N); fy = new Float32Array(N);
+      heat = new Float32Array(N); fixed = new Uint8Array(N);
+      const r1 = rng(11);
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          x0[i] = (c - 1) * S + ((r & 1) ? S / 2 : 0) + (r1() - 0.5) * S * 0.26;
+          y0[i] = (r - 1) * rh + (r1() - 0.5) * S * 0.26;
+        }
+      }
+      const A = [], Bn = [];
+      const link = (a, b) => { A.push(a); Bn.push(b); };
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          if (c + 1 < cols) link(i, i + 1);
+          if (r + 1 < rows) {
+            if ((r & 1) === 0) { if (c > 0) link(i, i + cols - 1); link(i, i + cols); }
+            else { link(i, i + cols); if (c + 1 < cols) link(i, i + cols + 1); }
+          }
+        }
+      }
+      B = A.length;
+      ba = Int32Array.from(A); bb = Int32Array.from(Bn);
+      bL = new Float32Array(B); bL0 = new Float32Array(B);
+      bThr = new Float32Array(B); bThr0 = new Float32Array(B);
+      bBroken = new Uint8Array(B); bBucket = new Int8Array(B); bLen = new Float32Array(B);
+      const r2 = rng(23);
+      for (let b = 0; b < B; b++) {
+        bL0[b] = Math.hypot(x0[ba[b]] - x0[bb[b]], y0[ba[b]] - y0[bb[b]]);
+        bThr0[b] = 1.11 * (1 + (r2() - 0.5) * 0.04);
+      }
+    }
+
+    function latticeReset() {
+      for (let i = 0; i < N; i++) { x[i] = x0[i]; y[i] = y0[i]; vx[i] = vy[i] = 0; heat[i] = 0; fixed[i] = 0; }
+      for (let b = 0; b < B; b++) { bBroken[b] = 0; bL[b] = bL0[b]; bThr[b] = bThr0[b]; }
+      broken = 0; peak = 0;
+    }
+
+    function probe(strength, R) {
+      if (!mouse.inside) return;
+      const R2 = R * R;
+      for (let i = 0; i < N; i++) {
+        if (fixed[i] === 3) continue;
+        const dx = x[i] - mouse.x, dy = y[i] - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < R2 && d2 > 1) {
+          const d = Math.sqrt(d2), w = 1 - d / R, f = strength * w * w;
+          fx[i] += (dx / d) * f; fy[i] += (dy / d) * f;
+        }
+      }
+    }
+
+    function springs(k, breakable) {
+      for (let b = 0; b < B; b++) {
+        if (bBroken[b]) continue;
+        const a = ba[b], c = bb[b];
+        const dx = x[c] - x[a], dy = y[c] - y[a];
+        const d = Math.sqrt(dx * dx + dy * dy) || 1e-6;
+        const L = bL[b], st = d / L;
+        bLen[b] = d;
+        if (breakable && st > bThr[b]) { bBroken[b] = 1; broken++; heat[a] = 1; heat[c] = 1; continue; }
+        const f = k * (d - L), ux = dx / d * f, uy = dy / d * f;
+        fx[a] += ux; fy[a] += uy; fx[c] -= ux; fy[c] -= uy;
+        if (st > peak) peak = st;
+      }
+    }
+
+    function integrate(damp) {
+      for (let i = 0; i < N; i++) {
+        const f = fixed[i];
+        if (f & 1) vx[i] = 0; else { vx[i] = (vx[i] + fx[i]) * damp; x[i] += vx[i]; }
+        if (f & 2) vy[i] = 0; else { vy[i] = (vy[i] + fy[i]) * damp; y[i] += vy[i]; }
+      }
+    }
+
+    function drawLattice(vf) {
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      for (let b = 0; b < B; b++) {
+        if (bBroken[b]) { bBucket[b] = -1; continue; }
+        const a = ba[b], c = bb[b];
+        const st = Math.hypot(x[c] - x[a], y[c] - y[a]) / bL[b];
+        bBucket[b] = bucketOf(vf(b, st));
+      }
+      for (let k = 0; k < K; k++) {
+        ctx.beginPath();
+        let any = false;
+        for (let b = 0; b < B; b++) {
+          if (bBucket[b] !== k) continue;
+          ctx.moveTo(x[ba[b]], y[ba[b]]); ctx.lineTo(x[bb[b]], y[bb[b]]); any = true;
+        }
+        if (!any) continue;
+        ctx.strokeStyle = ramp[k]; ctx.lineWidth = 1; ctx.stroke();
+      }
+    }
+
+    function drawHeat() {
+      for (let i = 0; i < N; i++) {
+        const h = heat[i];
+        if (h < 0.06) continue;
+        ctx.fillStyle = 'rgba(255,214,90,' + (h * 0.9).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(x[i], y[i], 1.2 + h * 3.2, 0, TAU); ctx.fill();
+      }
+      for (let i = 0; i < N; i++) heat[i] *= 0.955;
+    }
+
+    const fmt = n => n.toLocaleString('en-US');
+
+    /* ---------- tissue colony (growth) ---------- */
+    let cn = 0, CMAX = 0, Rc = 8, maxCells = 0, gcx = 0, gcy = 0, gcell = 16, gw = 0, gh = 0, np = 0;
+    let cX, cY, cR, cPr, cG, gHead, gNext, pA, pB, pO;
+    let rg = rng(5);
+    function colonyAlloc() {
+      const m = Math.min(W, H);
+      Rc = clamp(m / 88, 6, 11);
+      maxCells = Math.floor(0.92 * Math.pow(0.3 * m, 2) / (Rc * Rc));
+      CMAX = maxCells + 16;
+      cX = new Float32Array(CMAX); cY = new Float32Array(CMAX); cR = new Float32Array(CMAX);
+      cPr = new Float32Array(CMAX); cG = new Float32Array(CMAX);
+      pA = new Int32Array(CMAX * 6); pB = new Int32Array(CMAX * 6); pO = new Float32Array(CMAX * 6);
+      gcell = Rc * 2.1; gw = Math.ceil(W / gcell) + 3; gh = Math.ceil(H / gcell) + 3;
+      gHead = new Int32Array(gw * gh); gNext = new Int32Array(CMAX);
+      gcx = W * 0.68; gcy = H * 0.4;
+    }
+    function addCell(px, py, r) {
+      if (cn >= CMAX) return;
+      cX[cn] = px; cY[cn] = py; cR[cn] = r; cPr[cn] = 0; cG[cn] = 0.7 + rg() * 0.6; cn++;
+    }
+    function divide(i) {
+      const a = rg() * TAU, d = Rc * 0.45, nr = Rc * 0.74;
+      cR[i] = nr;
+      addCell(cX[i] + Math.cos(a) * d, cY[i] + Math.sin(a) * d, nr);
+      cX[i] -= Math.cos(a) * d; cY[i] -= Math.sin(a) * d;
+    }
+    function colonyInit() {
+      rg = rng(5); cn = 0; np = 0; peak = 0;
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * TAU;
+        addCell(gcx + Math.cos(a) * Rc * 1.1, gcy + Math.sin(a) * Rc * 1.1, Rc);
+      }
+    }
+    function colonyStep(p) {
+      const target = 6 + Math.floor(smooth(p) * (maxCells - 6));
+      for (let i = 0; i < cn; i++) if (cR[i] < Rc) cR[i] = Math.min(Rc, cR[i] + 0.035 * Rc * cG[i]);
+      let tries = 0, made = 0;
+      while (cn < target && made < 3 && tries < 50) {
+        tries++;
+        const i = (rg() * cn) | 0;
+        if (cR[i] >= Rc * 0.97) { divide(i); made++; }
+      }
+      for (let i = 0; i < cn; i++) { cX[i] += (gcx - cX[i]) * 0.0005; cY[i] += (gcy - cY[i]) * 0.0005; }
+      for (let it = 0; it < 3; it++) {
+        gHead.fill(-1);
+        for (let i = 0; i < cn; i++) {
+          const gx = clamp((cX[i] / gcell + 1) | 0, 0, gw - 1), gy = clamp((cY[i] / gcell + 1) | 0, 0, gh - 1);
+          const g = gy * gw + gx; gNext[i] = gHead[g]; gHead[g] = i;
+        }
+        for (let i = 0; i < cn; i++) cPr[i] = 0;
+        np = 0;
+        for (let i = 0; i < cn; i++) {
+          const gx = clamp((cX[i] / gcell + 1) | 0, 0, gw - 1), gy = clamp((cY[i] / gcell + 1) | 0, 0, gh - 1);
+          for (let oy = -1; oy <= 1; oy++) {
+            const yy = gy + oy; if (yy < 0 || yy >= gh) continue;
+            for (let ox = -1; ox <= 1; ox++) {
+              const xx = gx + ox; if (xx < 0 || xx >= gw) continue;
+              let j = gHead[yy * gw + xx];
+              while (j !== -1) {
+                if (j > i) {
+                  const dx = cX[j] - cX[i], dy = cY[j] - cY[i];
+                  const rr = cR[i] + cR[j], d2 = dx * dx + dy * dy;
+                  if (d2 < rr * rr && d2 > 1e-6) {
+                    const d = Math.sqrt(d2), ov = rr - d, m = ov * 0.3 / d;
+                    cX[i] -= dx * m; cY[i] -= dy * m; cX[j] += dx * m; cY[j] += dy * m;
+                    cPr[i] += ov / Rc; cPr[j] += ov / Rc;
+                    if (np < pA.length) { pA[np] = i; pB[np] = j; pO[np] = ov / Rc; np++; }
+                  }
+                }
+                j = gNext[j];
+              }
+            }
+          }
+        }
+      }
+      peak = 0;
+      for (let i = 0; i < cn; i++) if (cPr[i] > peak) peak = cPr[i];
+    }
+    function colonyDraw() {
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(70,110,180,0.10)';
+      ctx.beginPath();
+      for (let i = 0; i < cn; i++) { ctx.moveTo(cX[i] + cR[i], cY[i]); ctx.arc(cX[i], cY[i], cR[i], 0, TAU); }
+      ctx.fill();
+      for (let k = 0; k < K; k++) {
+        ctx.beginPath(); let any = false;
+        for (let i = 0; i < cn; i++) {
+          if (bucketOf(cPr[i] / 3.2) !== k) continue;
+          ctx.moveTo(cX[i] + cR[i] * 0.92, cY[i]); ctx.arc(cX[i], cY[i], cR[i] * 0.92, 0, TAU); any = true;
+        }
+        if (!any) continue;
+        ctx.strokeStyle = ramp[k]; ctx.lineWidth = 1; ctx.globalAlpha = 0.55; ctx.stroke(); ctx.globalAlpha = 1;
+      }
+      for (let k = 0; k < K; k++) {
+        ctx.beginPath(); let any = false;
+        for (let n = 0; n < np; n++) {
+          if (bucketOf(pO[n] / 0.7) !== k) continue;
+          ctx.moveTo(cX[pA[n]], cY[pA[n]]); ctx.lineTo(cX[pB[n]], cY[pB[n]]); any = true;
+        }
+        if (!any) continue;
+        ctx.strokeStyle = ramp[k]; ctx.lineWidth = 1.2; ctx.stroke();
+      }
+    }
+
+    /* ---------- scenes ---------- */
+    let flowObs = { x: 0, y: 0 };
+    let needleX = 0, needleY = 0, needleR = 12;
+    let cvx = 0, cvy = 0;
+
+    const scenes = {
+      /* a notched plate pulled apart */
+      crack: {
+        irr: true,
+        init() {
+          latticeReset();
+          const yc = H * 0.34, tip = W * 0.52;
+          for (let b = 0; b < B; b++) {
+            const a = ba[b], c = bb[b];
+            bThr[b] = Math.abs((y0[a] + y0[c]) / 2 - yc) < H * 0.09 ? bThr0[b] : 1e9;
+            if ((y0[a] - yc) * (y0[c] - yc) < 0 && (x0[a] + x0[c]) / 2 > tip) bBroken[b] = 1;
+          }
+          for (let i = 0; i < N; i++) { const r = (i / cols) | 0; if (r < 2 || r >= rows - 2) fixed[i] = 2; }
+        },
+        step(p) {
+          const D = H * 0.05 * smooth(p);
+          for (let i = 0; i < N; i++) { if (fixed[i]) y[i] = y0[i] + (((i / cols) | 0) < 2 ? -D : D); }
+          peak = 0;
+          for (let s = 0; s < 3; s++) {
+            fx.fill(0); fy.fill(0);
+            springs(0.2, true);
+            for (let i = 0; i < N; i++) { fx[i] += (x0[i] - x[i]) * 0.0007; fy[i] += (y0[i] - y[i]) * 0.0007; }
+            if (s === 0) probe(0.3, 70);
+            integrate(0.988);
+          }
+        },
+        draw() { drawLattice((b, st) => (st - 1) / (bThr0[b] - 1)); drawHeat(); },
+        hud() { return 'Bonds broken ' + fmt(broken) + ' · Peak stretch ' + peak.toFixed(2); }
+      },
+
+      /* viscoelastic flow: the reference state relaxes, so the material flows */
+      flow: {
+        irr: false,
+        init() {
+          latticeReset();
+          for (let i = 0; i < N; i++) {
+            const r = (i / cols) | 0, c = i % cols;
+            if (r < 2 || r >= rows - 2 || c < 2 || c >= cols - 2) fixed[i] = 3;
+          }
+          flowObs.x = W * 0.66; flowObs.y = H * 0.42;
+        },
+        step() {
+          const t = frames;
+          const recent = performance.now() - mouse.last < 2600 && mouse.inside;
+          const tx = recent ? mouse.x : W * 0.64 + Math.sin(t * 0.0058) * W * 0.17;
+          const ty = recent ? mouse.y : H * 0.4 + Math.sin(t * 0.0101 + 1) * H * 0.16;
+          flowObs.x += (tx - flowObs.x) * 0.05; flowObs.y += (ty - flowObs.y) * 0.05;
+          const R = S * 1.7, R2 = R * R;
+          peak = 0;
+          for (let s = 0; s < 3; s++) {
+            fx.fill(0); fy.fill(0);
+            springs(0.16, false);
+            for (let i = 0; i < N; i++) {
+              if (fixed[i] === 3) continue;
+              const dx = x[i] - flowObs.x, dy = y[i] - flowObs.y, d2 = dx * dx + dy * dy;
+              if (d2 < R2) { const d = Math.sqrt(d2) || 1; x[i] = flowObs.x + (dx / d) * R; y[i] = flowObs.y + (dy / d) * R; }
+            }
+            integrate(0.93);
+          }
+          for (let b = 0; b < B; b++) {
+            const nl = bL[b] + (bLen[b] - bL[b]) * 0.0045;
+            bL[b] = clamp(nl, bL0[b] * 0.78, bL0[b] * 1.7);
+          }
+          let fl = 0;
+          for (let b = 0; b < B; b += 7) { const q = Math.abs(bL[b] / bL0[b] - 1); if (q > fl) fl = q; }
+          peak = fl;
+        },
+        draw() {
+          drawLattice((b, st) => Math.abs(st - 1) / 0.3 * 0.5 + Math.abs(bL[b] / bL0[b] - 1) / 0.45);
+          ctx.strokeStyle = 'rgba(234,170,0,0.4)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(flowObs.x, flowObs.y, S * 1.7, 0, TAU); ctx.stroke();
+        },
+        hud() { return 'Relaxation time τ 220 steps · Permanent set ' + (peak * 100).toFixed(0) + '%'; }
+      },
+
+      /* tissue growth: cells divide and push, pressure builds */
+      growth: {
+        irr: true,
+        init() { colonyInit(); },
+        step(p) { colonyStep(p); },
+        draw() { colonyDraw(); },
+        hud() { return 'Cells ' + fmt(cn) + ' · Peak pressure ' + peak.toFixed(2); }
+      },
+
+      /* a gel stretched uniaxially */
+      gel: {
+        irr: false,
+        init() {
+          latticeReset();
+          for (let i = 0; i < N; i++) { const c = i % cols; if (c < 2 || c >= cols - 2) fixed[i] = 1; }
+        },
+        step(p) {
+          const D = W * 0.052 * smooth(p);
+          for (let i = 0; i < N; i++) { if (fixed[i]) x[i] = x0[i] + ((i % cols) < 2 ? -D : D); }
+          peak = 0;
+          for (let s = 0; s < 3; s++) {
+            fx.fill(0); fy.fill(0);
+            springs(0.18, false);
+            for (let i = 0; i < N; i++) { fx[i] += (x0[i] - x[i]) * 0.0004; fy[i] += (y0[i] - y[i]) * 0.0004; }
+            if (s === 0) probe(0.5, 80);
+            integrate(0.93);
+          }
+        },
+        draw() { drawLattice((b, st) => (st - 1) / 0.17); },
+        hud() { return 'Stretch ' + (1 + 0.104 * smooth(pE)).toFixed(2) + ' · Peak bond stretch ' + peak.toFixed(2); }
+      },
+
+      /* a void nucleates and pops open under equibiaxial tension */
+      cavity: {
+        irr: true,
+        init() {
+          latticeReset();
+          cvx = W * 0.68; cvy = H * 0.45;
+          const Rb = Math.min(W, H) * 0.3;
+          for (let b = 0; b < B; b++) {
+            const a = ba[b], c = bb[b];
+            const mx = (x0[a] + x0[c]) / 2 - cvx, my = (y0[a] + y0[c]) / 2 - cvy;
+            const d = Math.hypot(mx, my);
+            bThr[b] = d < Rb ? bThr0[b] * 0.99 : 1e9;
+            if (d < S * 1.4) bBroken[b] = 1;
+          }
+          for (let i = 0; i < N; i++) {
+            const r = (i / cols) | 0, c = i % cols;
+            if (r < 2 || r >= rows - 2 || c < 2 || c >= cols - 2) fixed[i] = 3;
+          }
+        },
+        step(p) {
+          const e = 0.066 * smooth(p);
+          for (let i = 0; i < N; i++) {
+            if (fixed[i] === 3) { x[i] = cvx + (x0[i] - cvx) * (1 + e); y[i] = cvy + (y0[i] - cvy) * (1 + e); }
+          }
+          peak = 0;
+          for (let s = 0; s < 3; s++) {
+            fx.fill(0); fy.fill(0);
+            springs(0.2, true);
+            for (let i = 0; i < N; i++) { fx[i] += (x0[i] - x[i]) * 0.0004; fy[i] += (y0[i] - y[i]) * 0.0004; }
+            if (s === 0) probe(0.25, 70);
+            integrate(0.985);
+          }
+        },
+        draw() { drawLattice((b, st) => (st - 1) / (bThr0[b] - 1)); drawHeat(); },
+        hud() { return 'Void bonds ' + fmt(broken) + ' · Peak stretch ' + peak.toFixed(2); }
+      },
+
+      /* a needle punctures the material */
+      needle: {
+        irr: true,
+        rate: 0.0035,
+        init() {
+          latticeReset();
+          needleY = H * 0.46; needleR = S * 1.7;
+          for (let b = 0; b < B; b++) {
+            const a = ba[b], c = bb[b];
+            bThr[b] = Math.abs((y0[a] + y0[c]) / 2 - needleY) < H * 0.075 ? 2.6 + (bThr0[b] - 1.11) * 12 : 1e9;
+          }
+          for (let i = 0; i < N; i++) {
+            const r = (i / cols) | 0, c = i % cols;
+            if (r < 2 || r >= rows - 2 || c < 2) fixed[i] = 3;
+          }
+          needleX = W + 60;
+        },
+        step(p) {
+          needleX = (W + 60) - smooth(p) * (W + 60 - W * 0.4);
+          const R = needleR, R2 = R * R;
+          peak = 0;
+          for (let s = 0; s < 3; s++) {
+            fx.fill(0); fy.fill(0);
+            springs(0.2, true);
+            for (let i = 0; i < N; i++) { fx[i] += (x0[i] - x[i]) * 0.0004; fy[i] += (y0[i] - y[i]) * 0.0004; }
+            if (s === 0) probe(0.2, 60);
+            for (let i = 0; i < N; i++) {
+              if (fixed[i] === 3) continue;
+              if (x[i] >= needleX) {
+                const dy = y[i] - needleY;
+                if (Math.abs(dy) < R) y[i] = needleY + (dy >= 0 ? R : -R);
+              } else {
+                const dx = x[i] - needleX, dy = y[i] - needleY, d2 = dx * dx + dy * dy;
+                if (d2 < R2) { const d = Math.sqrt(d2) || 1; x[i] = needleX + (dx / d) * R; y[i] = needleY + (dy / d) * R; }
+              }
+            }
+            integrate(0.985);
+          }
+        },
+        draw() {
+          drawLattice((b, st) => (st - 1) / 0.9);
+          drawHeat();
+          const R = needleR, tx = needleX;
+          ctx.fillStyle = 'rgba(232,238,247,0.96)';
+          ctx.beginPath();
+          ctx.moveTo(tx - R * 1.1, needleY);
+          ctx.lineTo(tx + R * 0.4, needleY - R * 0.62);
+          ctx.lineTo(W + 120, needleY - R * 0.62);
+          ctx.lineTo(W + 120, needleY + R * 0.62);
+          ctx.lineTo(tx + R * 0.4, needleY + R * 0.62);
+          ctx.closePath(); ctx.fill();
+        },
+        hud() { return 'Penetration ' + Math.round(clamp((W + 60 - needleX) / (W + 60 - W * 0.4), 0, 1) * 100) + '% · Bonds cut ' + fmt(broken); }
+      }
+    };
+
+    /* ---------- control ---------- */
+    function setScene(name) {
+      scName = name; sc = scenes[name];
+      sc.init(); frames = 0; pE = 0;
+      draw();
+    }
+    function draw() { if (sc) sc.draw(); }
+    function tick() {
+      if (sc.irr && pT < pE - 0.03) { sc.init(); frames = 0; pE = 0; }
+      const rate = sc.rate || 0.012;
+      pE += clamp(pT - pE, -rate, rate);
+      sc.step(pE); frames++;
+    }
+    function fadeTo(name, instant) {
+      if (name === scName && !instant) return;
+      if (instant || reduce) { setScene(name); return; }
+      switching = true; cv.style.opacity = '0';
+      setTimeout(() => { setScene(name); cv.style.opacity = '1'; switching = false; }, 380);
+    }
+    function settle(p, steps) {
+      sc.init(); pT = pE = p; frames = 0;
+      for (let i = 0; i < steps; i++) { sc.step(p); frames++; }
+      draw(); if (self.hud) self.hud(sc.hud());
+    }
+
+    let last = performance.now(), acc = 0, hudT = 0;
+    function loop(now) {
+      requestAnimationFrame(loop);
+      if (!running || !visible || switching || !sc) { last = now; return; }
+      acc += Math.min(now - last, 50); last = now;
+      if (auto) {
+        const dur = auto.dur[auto.i] * 60;
+        pT = Math.min(1, frames / (dur * 0.8));
+        if (frames > dur) { auto.i = (auto.i + 1) % auto.order.length; fadeTo(auto.order[auto.i]); if (auto.onChange) auto.onChange(auto.i); return; }
+      }
+      let n = 0;
+      while (acc >= 16.667 && n < 3) { tick(); acc -= 16.667; n++; }
+      if (n) draw();
+      hudT += n;
+      if (hudT > 10) { hudT = 0; if (self.hud) self.hud(sc.hud()); }
+    }
+
+    function build() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = host.clientWidth; H = host.clientHeight;
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      buildLattice(); colonyAlloc();
+      if (scName) { sc = scenes[scName]; sc.init(); frames = 0; pE = 0; if (reduce) settle(0.9, 360); else draw(); }
+    }
+
+    host.addEventListener('pointermove', e => {
+      const r = cv.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.inside = true; mouse.last = performance.now();
+    });
+    host.addEventListener('pointerleave', () => { mouse.inside = false; });
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
+    document.addEventListener('visibilitychange', () => { running = !document.hidden; });
+    let rt;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+
+    build();
+    requestAnimationFrame(loop);
+
+    self.setScene = n => { setScene(n); };
+    self.fadeTo = fadeTo;
+    self.setTarget = p => { pT = p; };
+    self.setAuto = a => { auto = a; };
+    self.settle = settle;
+    self.scene = () => scName;
+    self.state = () => ({ scene: scName, frames, pE, pT, broken, peak, cn, N, B });
+    return self;
+  }
+
+  /* ---------- hero ---------- */
+  const heroEl = document.getElementById('hero');
+  const hero = createField(document.getElementById('field'), heroEl);
+  const words = [...document.querySelectorAll('.word')];
+  const hudIndex = document.getElementById('hud-index');
+  const hudName = document.getElementById('hud-name');
+  const hudData = document.getElementById('hud-data');
+  const HERO = ['crack', 'flow', 'growth'];
+  const HNAME = ['Rupture', 'Flow', 'Form'];
+  const HDUR = [12, 9, 14];
+  const heroAuto = { order: HERO, dur: HDUR, i: 0, onChange: i => setActive(i) };
+  function setActive(i) {
+    words.forEach((w, k) => w.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+    hudIndex.textContent = '0' + (i + 1); hudName.textContent = HNAME[i];
+  }
+  hero.hud = s => { hudData.textContent = s; };
+  hero.setScene('crack');
+  setActive(0);
+  if (reduce) { hero.settle(0.9, 360); }
+  else { hero.setAuto(heroAuto); }
+  words.forEach((w, i) => w.addEventListener('click', () => {
+    heroAuto.i = i; setActive(i);
+    if (reduce) { hero.setScene(HERO[i]); hero.settle(0.9, 360); } else hero.fadeTo(HERO[i]);
+  }));
+
+  /* ---------- scroll story ---------- */
+  const storyEl = document.getElementById('story');
+  const story = createField(document.getElementById('story-field'), storyEl.querySelector('.pin'));
+  const CH = ['gel', 'cavity', 'growth', 'crack', 'needle'];
+  const chapters = [...storyEl.querySelectorAll('.chapter')];
+  const ticks = [...storyEl.querySelectorAll('.rail li')];
+  const sIndex = document.getElementById('story-index');
+  const sName = document.getElementById('story-name');
+  const sData = document.getElementById('story-data');
+  const CNAMES = ['Stretch', 'Cavitation', 'Growth and remodeling', 'Fracture', 'Puncture'];
+  story.hud = s => { sData.textContent = s; };
+  story.setScene('gel');
+  let cur = 0;
+  function setChapter(i) {
+    if (i === cur) return;
+    cur = i;
+    chapters.forEach((c, k) => c.classList.toggle('on', k === i));
+    ticks.forEach((t, k) => t.classList.toggle('on', k === i));
+    sIndex.textContent = '0' + (i + 1); sName.textContent = CNAMES[i];
+    if (reduce) { story.setScene(CH[i]); story.settle(0.9, 360); } else story.fadeTo(CH[i]);
+  }
+  let ticking = false;
+  function storyUpdate() {
+    ticking = false;
+    const r = storyEl.getBoundingClientRect();
+    const total = r.height - window.innerHeight;
+    const P = clamp(-r.top / total, 0, 1);
+    const f = P * CH.length;
+    const idx = Math.min(CH.length - 1, Math.floor(f));
+    const local = P >= 1 ? 1 : f - idx;
+    setChapter(idx);
+    story.setTarget(smooth(clamp(local / 0.8, 0, 1)));
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(storyUpdate); } }, { passive: true });
+  window.addEventListener('resize', storyUpdate);
+  storyUpdate();
+  if (reduce) story.settle(0.9, 360);
+
+  window.__fields = { hero, story };
+})();

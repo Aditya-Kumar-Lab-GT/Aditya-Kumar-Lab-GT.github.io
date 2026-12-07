@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software · Kumar Research Group</title>
+<meta name="description" content="Open-source simulation codes, tutorials, and talks from the Kumar Research Group at Georgia Tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/publications.css">
+<link rel="stylesheet" href="css/team.css">
+<link rel="stylesheet" href="css/software.css">
+</head>
+<body class="page">
+
+<header class="nav">
+  <a class="brand" href="index.html">Kumar Research Group</a>
+  <nav aria-label="Main">
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="team.html">Team</a>
+    <a href="software.html" aria-current="page">Software</a>
+    <a href="news.html">News</a>
+    <a class="join" href="join.html">Join us</a>
+  </nav>
+</header>
+
+<main>
+  <section class="p-hero t-hero">
+    <div class="wrap">
+      <div class="p-top">
+        <h1 class="label">Software</h1>
+        <a class="scholar" href="https://github.com/Aditya-Kumar-Lab-GT">GitHub <span aria-hidden="true">&nearr;</span></a>
+      </div>
+      <p class="pitch">We have developed a complete theory of fracture within the phase-field framework, one that treats nucleation and propagation together, and implemented it in FEniCS. The codes are open for anyone to run, test, and build on.</p>
+    </div>
+  </section>
+
+  <section class="wrap s-sec">
+    <p class="label">Code from our papers</p>
+    <div class="repos">
+
+      <article class="repo">
+        <img src="images/amrc.jpg" alt="" loading="lazy">
+        <div class="repo-b">
+          <h3>AMRC</h3>
+          <p>Adaptive mesh refinement and coarsening for phase-field fracture, driven by a strength indicator.</p>
+          <p class="tags"><span>Python</span><span>MIT</span></p>
+          <p class="acts"><a class="btn primary" href="https://github.com/Aditya-Kumar-Lab-GT/AMRC">Code</a><a class="btn" href="https://aaroshdahal.github.io/phase-field-fracture/amrc/">Project page</a><a class="btn" href="publications.html#amrc">Paper</a></p>
+        </div>
+      </article>
+
+      <article class="repo">
+        <img src="images/amrc-clip.jpg" alt="" loading="lazy">
+        <div class="repo-b">
+          <h3>AMRC-CLIP</h3>
+          <p>Adaptive crack-tip localization of phase-field fracture computations.</p>
+          <p class="tags"><span>Python</span><span>MIT</span></p>
+          <p class="acts"><a class="btn primary" href="https://github.com/Aditya-Kumar-Lab-GT/AMRC-CLIP">Code</a><a class="btn" href="https://aaroshdahal.github.io/phase-field-fracture/amrc-clip/">Project page</a><a class="btn" href="publications.html#amrc-clip">Paper</a></p>
+        </div>
+      </article>
+
+      <article class="repo">
+        <img src="images/echelon.jpg" alt="" loading="lazy">
+        <div class="repo-b">
+          <h3>Echelon-Crack-Formation</h3>
+          <p>Codes and finite element meshes for "Why planar cracks fragment into echelon cracks". Supports the classical variational and the strength-constrained phase-field models.</p>
+          <p class="tags"><span>Python</span><span>MIT</span></p>
+          <p class="acts"><a class="btn primary" href="https://github.com/Aditya-Kumar-Lab-GT/Echelon-Crack-Formation">Code</a><a class="btn" href="publications.html#echelon">Paper</a></p>
+        </div>
+      </article>
+
+      <article class="repo">
+        <img src="images/comparison-mixed-mode.jpg" alt="" loading="lazy">
+        <div class="repo-b">
+          <h3>Brittle-Fracture-Mixed-Mode</h3>
+          <p>Codes and finite element meshes comparing the three main classes of phase-field models for brittle fracture.</p>
+          <p class="tags"><span>Python</span></p>
+          <p class="acts"><a class="btn primary" href="https://github.com/Aditya-Kumar-Lab-GT/Brittle-Fracture-Mixed-Mode">Code</a><a class="btn" href="publications.html#comparison-mixed-mode">Paper</a></p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="wrap s-sec">
+    <p class="label">Tutorials and teaching codes</p>
+    <ul class="rows">
+      <li><div><h3>Phase-field fracture: from theory to simulation</h3><p>A workshop with lecture notes, Jupyter notebooks, and worked examples in FEniCS, from Griffith theory and fracture nucleation to adaptive meshing and large-scale simulation.</p></div><p class="acts"><a class="btn primary" href="https://abhigupta.io/phasefieldfracture/">Workshop <span aria-hidden="true">&nearr;</span></a></p></li>
+      <li><div><h3>Complete phase-field model for brittle fracture</h3><p>Six examples of fracture nucleation and propagation in a variety of configurations. Implemented in FEniCSx.</p></div><p class="acts"><a class="btn" href="https://github.com/adityakr42/Complete_PhaseField_Model">Code</a></p></li>
+      <li><div><h3>Short course on the phase-field approach to fracture</h3><p>Presented at USNCCM 2023.</p></div><p class="acts"><a class="btn" href="https://github.com/adityakr42/Shortcourse_PFF_USNCCM">Code</a><a class="btn" href="https://drive.google.com/file/d/1jm260ONTLBnZ7-tSmLprDQYdDCYStNBp/view?usp=sharing">Slides</a></p></li>
+    </ul>
+  </section>
+
+  <section class="wrap s-sec s-last">
+    <p class="label">Research talks</p>
+    <ul class="rows talks">
+      <li><span class="yr">2024</span><div><h3>The revisited phase-field approach to brittle fracture</h3><p>World Congress on Computational Mechanics</p></div><p class="acts"><a class="btn" href="https://drive.google.com/file/d/1p1AF68C49tROLQTBuBR0f0e2MvXsv796/view?usp=sharing">Slides</a></p></li>
+      <li><span class="yr">2024</span><div><h3>New insights into a complete theory of brittle fracture revealed by the analysis of poker-chip experiments</h3><p>Workshop on Experimental and Computational Fracture Mechanics</p></div><p class="acts"><a class="btn" href="https://drive.google.com/file/d/1czswOODuDUyDsjp67HmlKDtXsfTGGcDl/view?usp=sharing">Slides</a></p></li>
+      <li><span class="yr">2022</span><div><h3>The poker-chip experiments of Gent and Lindley (1959) explained</h3><p>Society of Engineering Science Meeting</p></div><p class="acts"><a class="btn" href="https://drive.google.com/file/d/1BpLsKLemjr1BksoThLZMGbgrD8T0cX9R/view">Slides</a></p></li>
+      <li><span class="yr">2022</span><div><h3>Study of indentation problem with the revisited phase-field approach to brittle fracture</h3><p>ASME IMECE</p></div><p class="acts"><a class="btn" href="https://drive.google.com/file/d/1EbeR5ohPPw6mpzUY0R8tjCGtIetOVGtd/view">Slides</a></p></li>
+      <li><span class="yr">2022</span><div><h3>Surface pattern formation through oscillatory loading of frontally polymerized gels</h3><p>ASME IMECE</p></div><p class="acts"><a class="btn" href="https://drive.google.com/file/d/1gByRN0acvj9_H9ovVYNC95-t_0JgZFTE/view">Slides</a></p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

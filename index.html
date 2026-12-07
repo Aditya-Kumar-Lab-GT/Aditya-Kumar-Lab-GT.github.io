@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumar Research Group · Georgia Tech</title>
+<meta name="description" content="Theory, simulation, and new computing for the mechanics of complex matter. Georgia Tech, Midtown Atlanta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home-news.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">Kumar Research Group</a>
+  <nav aria-label="Main">
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="team.html">Team</a>
+    <a href="software.html">Software</a>
+    <a href="news.html">News</a>
+    <a class="join" href="join.html">Join us</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <p class="eyebrow">Kumar Research Group &middot; Georgia Tech &middot; Midtown Atlanta</p>
+      <h1 class="headline" aria-label="Rupture, flow, and form.">
+        <button class="word" data-scene="0" aria-pressed="true">Rupture</button><span class="p">,</span>
+        <button class="word" data-scene="1" aria-pressed="false">flow</button><span class="p">,</span>
+        <span class="and">and</span>
+        <button class="word" data-scene="2" aria-pressed="false">form</button><span class="p">.</span>
+      </h1>
+      <p class="sub">Theory, simulation, and new computing for the mechanics of complex matter.</p>
+    </div>
+
+    <div class="hud" aria-hidden="true">
+      <div class="hud-l"><span id="hud-index">01</span><span id="hud-name">Rupture</span></div>
+      <div class="hud-m" id="hud-data"></div>
+      <div class="hud-r">Move across the material to probe it</div>
+    </div>
+  </section>
+
+  <section class="intro" id="about">
+    <div class="wrap">
+      <p class="label">What we do</p>
+      <p class="lede">We study how matter responds when it is pushed: how <em>soft solids stretch and cavitate</em>, how <em>living tissue grows and remodels</em>, and how cracks begin in materials from polymers to <em>glacier ice</em>. Our group builds the theory that explains these behaviors and the computational methods that predict them, from adaptive finite elements to <em>neural accelerators and quantum algorithms</em>. We work where continuum mechanics, mathematics, and computing meet, and we are looking for curious students who want to change how mechanics is done.</p>
+      <p class="links"><a href="research.html">Explore the research <span aria-hidden="true">&rarr;</span></a><a href="join.html">Join the group <span aria-hidden="true">&rarr;</span></a><a href="https://github.com/Aditya-Kumar-Lab-GT">Code on GitHub <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </section>
+
+  <section class="story" id="story" aria-label="One material, many behaviors">
+    <div class="pin">
+      <canvas id="story-field" aria-hidden="true"></canvas>
+      <div class="shade shade2" aria-hidden="true"></div>
+      <div class="story-copy">
+        <p class="label">One continuum, many behaviors</p>
+        <div class="chapters">
+          <article class="chapter on"><h3>It stretches.</h3><p>Soft solids can stretch several times their length before they give. Describing that takes nonlinear continuum theory.</p><span class="tag">Soft materials</span></article>
+          <article class="chapter"><h3>A cavity pops open.</h3><p>Under tension, a microscopic flaw in a soft solid can suddenly balloon into a void. We work out when, and why.</p><span class="tag">Cavitation</span></article>
+          <article class="chapter"><h3>It grows and remodels.</h3><p>Living tissue adds mass, reorganizes, and builds up internal stress as it grows. We model it with the geometry of growth.</p><span class="tag">Growth and remodeling</span></article>
+          <article class="chapter"><h3>It cracks.</h3><p>From glacier ice to engineered solids, we develop the theory of how fracture begins and spreads, and we compute it.</p><span class="tag">Fracture theory</span></article>
+          <article class="chapter"><h3>A needle punctures it.</h3><p>Puncture of soft materials is where theory meets surgery, injury, and robotics. It is a growing focus of the group.</p><span class="tag">Puncture mechanics</span></article>
+        </div>
+      </div>
+      <ol class="rail" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li></ol>
+      <div class="hud story-hud" aria-hidden="true">
+        <div class="hud-l"><span id="story-index">01</span><span id="story-name">Stretch</span></div>
+        <div class="hud-m" id="story-data"></div>
+        <div class="hud-r">Scroll to change the material's behavior</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="systems" id="research">
+    <div class="wrap">
+      <p class="label">Research, by system</p>
+      <h2>Where we work.</h2>
+      <ol class="grid">
+        <li><a href="research.html#fracture"><span class="n">01</span><h3>Fracture theory</h3><p>A complete theory of when and where cracks form and grow.</p></a></li>
+        <li><a href="research.html#soft"><span class="n">02</span><h3>Soft materials</h3><p>Cavitation, puncture, and failure of highly deformable solids.</p></a></li>
+        <li><a href="research.html#computing"><span class="n">03</span><h3>New computing</h3><p>Adaptive meshing, machine learning, neural accelerators, and quantum algorithms.</p></a></li>
+        <li><a href="research.html#tissue"><span class="n">04</span><h3>Living tissue</h3><p>Growth and remodeling, and the mechanics of injury.</p></a></li>
+        <li><a href="research.html#ice"><span class="n">05</span><h3>Ice and Earth</h3><p>Fracture of glaciers and rock, from calving to earthquake science.</p></a></li>
+        <li><a href="research.html#polymers"><span class="n">06</span><h3>Polymers and manufacturing</h3><p>Reaction fronts, gels, and 3D printing.</p></a></li>
+      </ol>
+      <p class="links sys-more"><a href="research.html">Read about the research <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </section>
+  <section class="recent" id="news" hidden>
+    <div class="wrap">
+      <div class="recent-head"><p class="label">Recent news</p><a href="news.html">All news <span aria-hidden="true">&rarr;</span></a></div>
+      <ul class="recent-list" id="recent-list"></ul>
+    </div>
+  </section>
+</main>
+
+<script src="js/continuum.js"></script>
+<script src="js/home-news.js"></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Kumar Research Group</title>
+<meta name="description" content="Research of the Kumar Research Group at Georgia Tech: a complete theory of fracture, soft materials and cavitation, growth and remodeling of tissue, glacier fracture, polymers and manufacturing, and new computing for mechanics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/publications.css">
+<link rel="stylesheet" href="css/team.css">
+<link rel="stylesheet" href="css/join.css">
+<link rel="stylesheet" href="css/research.css">
+</head>
+<body class="page">
+
+<header class="nav">
+  <a class="brand" href="index.html">Kumar Research Group</a>
+  <nav aria-label="Main">
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="team.html">Team</a>
+    <a href="software.html">Software</a>
+    <a href="news.html">News</a>
+    <a class="join" href="join.html">Join us</a>
+  </nav>
+</header>
+
+<main>
+  <section class="p-hero t-hero">
+    <div class="wrap">
+      <div class="p-top"><h1 class="label">Research</h1></div>
+      <p class="pitch">Our work is organized around six systems. For each, this page describes the problem, why it is hard, what we have contributed so far, and why solving it matters.</p>
+    </div>
+  </section>
+
+  <nav class="r-index" aria-label="Research areas">
+    <div class="wrap">
+      <a href="#fracture"><span>01</span>Fracture theory</a>
+      <a href="#soft"><span>02</span>Soft materials</a>
+      <a href="#computing"><span>03</span>New computing</a>
+      <a href="#tissue"><span>04</span>Living tissue</a>
+      <a href="#ice"><span>05</span>Ice and Earth</a>
+      <a href="#polymers"><span>06</span>Polymers and manufacturing</a>
+    </div>
+  </nav>
+
+  <section class="wrap r-thread">
+    <p class="label">The thread</p>
+    <p class="r-lede">Our work rests on a belief in <em>rational mechanics</em>: theory built on sound mathematical foundations, in which every ingredient is independently measurable and can be verified on its own, and which is general enough to explain a vast range of experimental observations, not just the one case it was fitted to. We hold a theory to that standard, and we build the computational methods that put it to work.</p>
+  </section>
+
+  <!-- 01 -->
+  <section class="area wrap" id="fracture">
+    <aside class="a-side">
+      <p class="a-n">01</p>
+      <h2>Fracture theory</h2>
+      <p class="a-q">When and where does a crack form, and how does it grow?</p>
+      <figure>
+        <a href="publications.html#echelon"><img src="images/echelon.jpg" alt="Echelon crack patterns predicted by the strength-constrained phase-field model" loading="lazy"></a>
+        <figcaption>A planar crack fragmenting into echelon cracks under out-of-plane shear, computed with the strength-constrained model.</figcaption>
+      </figure>
+      <p class="a-tags"><span>Phase-field</span><span>Strength</span><span>Nucleation</span><span>Brittle materials</span></p>
+    </aside>
+    <div class="a-body">
+      <div class="blk">
+        <h3>The problem</h3>
+        <p>A complete description of fracture in brittle solids needs three ingredients: elasticity, <em>toughness</em>, and <em>strength</em>. Griffith's energy balance, a century old, tells us when a large existing crack grows. Strength tells us when a crack forms where there was none. These two criteria are physically different, and no single classical theory honored both. Without that, we cannot reliably predict where a structure, a rock, a glass plate, or a printed part will break.</p>
+      </div>
+      <div class="blk">
+        <h3>Why it is hard</h3>
+        <ul class="dots">
+          <li><b>Two criteria, one theory.</b> Nucleation is governed by a strength surface, propagation by toughness. Energy-based phase-field models cannot capture both, because strength is fundamentally incompatible with the Griffith criterion.</li>
+          <li><b>Arbitrary strength surfaces.</b> Real materials follow Drucker–Prager, Mohr–Coulomb, Hoek–Brown, or other criteria. The theory must reproduce each exactly while preserving toughness.</li>
+          <li><b>Crack path.</b> Predicting <em>where</em> a crack goes, including when it splits into several, has been an open problem for decades.</li>
+          <li><b>Compression.</b> Energy-based models produce unphysical cracks under compression, and no unique fix had been found.</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <h3>What we have contributed</h3>
+        <ol class="contrib">
+          <li><b>A complete phase-field theory of fracture.</b> We showed that existing phase-field models cannot model nucleation because they lack material strength, and added the missing ingredient as a nucleation driving force. The result describes nucleation and propagation together, for soft and hard materials, under arbitrary quasistatic loading. <a href="publications.html#nucleation">Paper</a></li>
+          <li><b>Cavitation as a fracture phenomenon.</b> Cavitation is the nucleation of internal cavities, which are cracks, in an elastomer under load. For decades the field treated it as the purely elastic growth of inherent defects. In our theory it is fracture nucleation in the bulk, governed by the strength of the elastomer, while the growth of the nucleated cracks is governed by the Griffith competition between elastic and fracture energy. Nucleation from large cracks and from boundaries fit the same picture, so cavitation and ordinary crack growth are described on equal footing. <a href="publications.html#fracture-healing">Elastomers</a> <a href="publications.html#poker-chip-gent">Poker-chip experiments</a></li>
+          <li><b>Validation and benchmarking against experiments.</b> The theory predicts indentation of glass plates, three-point bending of U- and V-notched PMMA beams, and the Brazilian disk test. For the last, we explained a half-century of confusion and proposed a new protocol for measuring tensile strength that improves on current ISRM and ASTM standards. We also benchmarked the three families of phase-field models that incorporate strength against experimental and analytical results under mode II, mode III, and mixed-mode loading. <a href="publications.html#revisited-indentation">Indentation</a> <a href="publications.html#brazilian">Brazilian test</a> <a href="publications.html#comparison-mixed-mode">Model comparison</a></li>
+          <li><b>Any strength surface, and tension–compression asymmetry.</b> We derived a general nucleation driving force for arbitrary strength surfaces and implemented Mohr–Coulomb, Mogi–Coulomb, and three-dimensional Hoek–Brown criteria, validating nucleation, growth from flaws, and strength-and-toughness regimes. Because strength enters the theory directly, the asymmetry between tension and compression emerges on its own, with no energy split, and gives experimentally consistent cracking in compression where popular splits fail. <a href="publications.html#strength-surfaces">Strength surfaces</a> <a href="publications.html#tension-compression">Asymmetry</a></li>
+          <li><b>Predicting crack path, and why cracks fragment.</b> A strength-constrained energy minimization predicts where cracks go, and explains how a planar crack splits into echelon cracks. It also shows that a purely energetic model is insufficient even for large cracks. Two non-dimensional parameters reconcile the energy-based and stress-based crack path criteria in the literature. <a href="publications.html#echelon">Paper</a></li>
+          <li><b>Rigorous foundations.</b> We formulated strength in finite elasticity so that a strength criterion is independent of the stress measure used to state it, and characterized the geometry of the strength surface. <a href="publications.html#rational-strength">Paper</a></li>
+        </ol>
+      </div>
+      <div class="blk">
+        <h3>Why it matters</h3>
+        <p>A predictive fracture theory lets engineers design against failure instead of testing for it: in buildings and bridges, rock and concrete, glass and ceramics, and additively manufactured parts. It also underpins everything else on this page. The same framework carries over to soft solids, tissue, and ice.</p>
+      </div>
+      <div class="blk">
+        <h3>Where we are going</h3>
+        <p>Our main focus is the <em>homogenization of fracture</em>: deriving the strength and toughness of a heterogeneous material, and therefore its macroscopic fracture behavior, from its microstructure. We are also extending the same framework to capture ductile and poroelastic fracture.</p>
+      </div>
+      <div class="blk">
+        <h3>Key papers</h3>
+        <ul class="rp" data-papers="nucleation,revisited-indentation,brazilian,tension-compression,strength-surfaces,comparison-mixed-mode,echelon,rational-strength">
+          <li><a href="publications.html#nucleation"><span class="th" aria-hidden="true" style="background-image:url(images/nucleation.jpg)"></span><span><b>Revisiting nucleation in the phase-field approach to brittle fracture</b><small><i>2020</i> · Journal of the Mechanics and Physics of Solids, 142, 104027</small></span></a></li>
+          <li><a href="publications.html#revisited-indentation"><span class="th" aria-hidden="true" style="background-image:url(images/revisited-indentation.jpg)"></span><span><b>The revisited phase-field approach to brittle fracture: application to indentation and notch problems</b><small><i>2022</i> · International Journal of Fracture, 237, 83–100</small></span></a></li>
+          <li><a href="publications.html#brazilian"><span class="th" aria-hidden="true" style="background-image:url(images/brazilian.jpg)"></span><span><b>The strength of the Brazilian fracture test</b><small><i>2023</i> · Journal of the Mechanics and Physics of Solids</small></span></a></li>
+          <li><a href="publications.html#tension-compression"><span class="th" aria-hidden="true" style="background-image:url(images/tension-compression.jpg)"></span><span><b>Emergence of tension-compression asymmetry from a complete phase-field approach to brittle fracture</b><small><i>2024</i> · International Journal of Solids and Structures, 309, 113170</small></span></a></li>
+          <li><a href="publications.html#strength-surfaces"><span class="th" aria-hidden="true" style="background-image:url(images/strength-surfaces.jpg)"></span><span><b>The phase-field model of fracture incorporating Mohr–Coulomb, Mogi–Coulomb, and Hoek–Brown strength surfaces</b><small><i>2026</i> · Engineering Fracture Mechanics, 340, 112108</small></span></a></li>
+          <li><a href="publications.html#comparison-mixed-mode"><span class="th" aria-hidden="true" style="background-image:url(images/comparison-mixed-mode.jpg)"></span><span><b>A comparison of phase field models of brittle fracture incorporating strength, I: Mixed-mode loading</b><small><i>2025</i> · Engineering Fracture Mechanics, 330, 111679</small></span></a></li>
+          <li><a href="publications.html#echelon"><span class="th" aria-hidden="true" style="background-image:url(images/echelon.jpg)"></span><span><b>Why planar cracks fragment into echelon cracks</b><small><i>2026</i> · Extreme Mechanics Letters, 87, 102504</small></span></a></li>
+          <li><a href="publications.html#rational-strength"><span class="th" aria-hidden="true" style="background-image:url(images/rational-strength.jpg)"></span><span><b>Rational mechanics of material strength in brittle solids</b><small><i>2026</i> · Journal of Nonlinear Science, 36, 111</small></span></a></li>
+        </ul>
+      </div>
+      <p class="a-links">
+        <a class="btn" href="https://github.com/Aditya-Kumar-Lab-GT/Echelon-Crack-Formation">Echelon cracks code</a>
+        <a class="btn" href="https://github.com/Aditya-Kumar-Lab-GT/Brittle-Fracture-Mixed-Mode">Mixed-mode comparison code</a>
+        <a class="btn" href="https://abhigupta.io/phasefieldfracture/">Phase-field fracture workshop</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="area wrap" id="soft">
+    <aside class="a-side">
+      <p class="a-n">02</p>
+      <h2>Soft materials</h2>
+      <p class="a-q">How do soft solids break, and how do we make them tougher?</p>
+      <figure>
+        <a href="publications.html#poker-chip-gent"><img src="images/poker-chip-3d.jpg" alt="Three-dimensional simulation of cracks nucleating in a poker-chip specimen, shown as a wedge and from above" loading="lazy" style="max-height:none"></a>
+        <figcaption>Cracks nucleating across the midplane of a three-dimensional poker-chip specimen at two levels of stretch, in a cut-away wedge (top) and viewed from above (bottom).</figcaption>
+      </figure>
+      <p class="a-tags"><span>Cavitation</span><span>Puncture</span><span>Elastomers</span><span>Adhesives</span><span>Homogenization</span></p>
+    </aside>
+    <div class="a-body">
+      <div class="blk">
+        <h3>The problem</h3>
+        <p>Elastomers, gels, adhesives, and soft tissue stretch several times their length before they give, and they can fail in surprising ways. In <em>cavitation</em>, internal cavities, which are cracks, nucleate from the tiny defects that every elastomer contains when it is loaded. It is thought to be a key mechanism of adhesive failure and a candidate mechanism of brain injury. We want to know when soft solids fail, where, and how to design them so they do not.</p>
+      </div>
+      <div class="blk">
+        <h3>Why it is hard</h3>
+        <ul class="dots">
+          <li><b>Large deformation.</b> Failure happens inside a nonlinear, nearly incompressible solid, where classical fracture mechanics does not apply directly.</li>
+          <li><b>Two competing views.</b> Following Gent and Lindley and Ball, most work treated cavitation as the purely elastic growth of pre-existing defects. Full-field analyses and experiments at high spatiotemporal resolution showed that it is first and foremost a fracture process. What was missing was a theory that describes the nucleation of such cracks and their growth together.</li>
+          <li><b>Hydrostatic strength.</b> Cavities form under triaxial tension, so the failure criterion must depend on the full stress state, not just uniaxial tests.</li>
+          <li><b>Many scales.</b> The toughness of a soft composite comes from its microstructure. Connecting the two is an unsolved homogenization problem.</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <h3>What we have contributed</h3>
+        <ol class="contrib">
+          <li><b>A fracture theory for elastomers.</b> Elastomers are modeled as solids that can deform elastically and also undergo a phase transition to a solid of vanishing stiffness. The theory describes the nucleation and propagation of fracture, and healing, under arbitrarily large deformation. It was later recast within configurational forces, and completed so that fracture can nucleate in the bulk under arbitrary stress, from large and small pre-existing cracks, and from smooth and non-smooth boundaries. <a href="publications.html#fracture-healing">Theory</a> <a href="publications.html#configurational">Configurational forces</a> <a href="publications.html#self-healable">Nucleation at large</a></li>
+          <li><b>Cavitation experiments, explained, and crack path predicted.</b> With the theory in hand, we confronted the experiments that defined the field.
+            <ul class="dots sub">
+              <li><b>Gent–Park experiments and healing.</b> The theory describes the nucleation, growth, and interaction of cavities near two neighboring filler particles in silicone elastomers, as observed in high-resolution experiments, including the observation that some micro-cracks stop growing and heal while one grows into a macro-crack.</li>
+              <li><b>Poker-chip experiments of Gent and Lindley.</b> Widely credited with starting the field of cavitation, these experiments had resisted explanation for 60 years. Cracks nucleate in the bulk when the local stress reaches the hydrostatic strength of the rubber, and then grow according to Griffith's balance of elastic and fracture energy. This reproduces the force–deformation response and where the cracks form.</li>
+              <li><b>Synthetic elastomers.</b> For elastomers whose hydrostatic strength can exceed their tensile strengths and which do not crystallize under strain, nucleation and growth look different. We explained recent poker-chip experiments on silicone.</li>
+              <li><b>Crack path in confined layers.</b> We predicted when cavitation in bonded thin layers produces cracks parallel to the load rather than the usual penny-shaped cracks perpendicular to it, and mapped the roles of material and geometry. This is key to tougher films and adhesives.</li>
+            </ul>
+            <a href="publications.html#fracture-healing">Gent–Park</a> <a href="publications.html#self-healable">Healing</a> <a href="publications.html#poker-chip-gent">Gent and Lindley</a> <a href="publications.html#poker-chip-synthetic">Synthetic elastomers</a> <a href="publications.html#confined-elastomer">Confined layers</a></li>
+          <li><b>Constitutive foundations.</b> Thermodynamically consistent viscoelastic models for rubber, the roles of inertia and viscosity in the onset of cavitation, and the nonlinear viscoelasticity of rubber filled with rigid particles. <a href="publications.html#two-potential">Viscoelasticity</a> <a href="publications.html#cavitation-inertia">Inertia</a> <a href="publications.html#suspensions">Filled rubber</a></li>
+        </ol>
+      </div>
+      <div class="blk">
+        <h3>Why it matters</h3>
+        <p>Soft materials are at the heart of soft robotics, wearable sensors, adhesives, coatings, packaging, and medical devices. Knowing how they fail lets us design tougher ones, and anticipate the injury of soft biological tissue, from brain trauma to needle insertion.</p>
+      </div>
+      <div class="blk">
+        <h3>Where we are going</h3>
+        <ul class="dots">
+          <li><b>Puncture mechanics.</b> When does a needle or blade penetrate a soft solid, and how deep? We study puncture of soft solids with theory, simulation, and experiments, in collaboration with Yuhang Hu.</li>
+          <li><b>From micro to macro.</b> Our NSF CAREER project links macroscopic fracture to microscopic behavior in soft composites, using asymptotic homogenization to predict the toughness of elastomer composites from their constituents.</li>
+          <li><b>Traumatic brain injury.</b> Cavitation is a candidate mechanism of injury in brain tissue under impact. We aim to connect our fracture theory to how the brain fails under rapid loading.</li>
+          <li><b>Fracture of collagenous tissues.</b> Constitutive models for the fracture of soft collagenous tissue, and fast simulation of how it tears.</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <h3>Key papers</h3>
+        <ul class="rp" data-papers="fracture-healing,self-healable,poker-chip-gent,poker-chip-synthetic,confined-elastomer,suspensions,two-potential">
+          <li><a href="publications.html#fracture-healing"><span class="th" aria-hidden="true" style="background-image:url(images/fracture-healing.jpg)"></span><span><b>Fracture and healing of elastomers: A phase-transition theory and numerical implementation</b><small><i>2018</i> · Journal of the Mechanics and Physics of Solids, 112, 523–551</small></span></a></li>
+          <li><a href="publications.html#self-healable"><span class="th" aria-hidden="true" style="background-image:url(images/self-healable.jpg)"></span><span><b>The phase-field approach to self-healable fracture of elastomers: A model accounting for fracture nucleation at large, with application to a class of conspicuous experiments</b><small><i>2020</i> · Theoretical and Applied Fracture Mechanics, 107, 102550</small></span></a></li>
+          <li><a href="publications.html#poker-chip-gent"><span class="th" aria-hidden="true" style="background-image:url(images/poker-chip-gent.jpg)"></span><span><b>The poker-chip experiments of Gent and Lindley (1959) explained</b><small><i>2021</i> · Journal of the Mechanics and Physics of Solids, 150, 104359</small></span></a></li>
+          <li><a href="publications.html#poker-chip-synthetic"><span class="th" aria-hidden="true" style="background-image:url(images/poker-chip-synthetic.jpg)"></span><span><b>The poker-chip experiments of synthetic elastomers</b><small><i>2024</i> · Journal of the Mechanics and Physics of Solids, 188, 105683</small></span></a></li>
+          <li><a href="publications.html#confined-elastomer"><span class="th" aria-hidden="true" style="background-image:url(images/confined-elastomer.jpg)"></span><span><b>On failure mechanisms and load-parallel cracking in confined elastomeric layers</b><small><i>2025</i> · Extreme Mechanics Letters, 80, 102406</small></span></a></li>
+          <li><a href="publications.html#suspensions"><span class="th" aria-hidden="true" style="background-image:url(images/suspensions.jpg)"></span><span><b>The nonlinear viscoelastic response of suspensions of rigid inclusions in rubber. I — Gaussian rubber with constant viscosity</b><small><i>2021</i> · Journal of the Mechanics and Physics of Solids, 154, 104544</small></span></a></li>
+          <li><a href="publications.html#two-potential"><span class="th" aria-hidden="true" style="background-image:url(images/two-potential.jpg)"></span><span><b>On the two-potential constitutive modeling of rubber viscoelastic materials</b><small><i>2016</i> · Comptes Rendus Mécanique, 344, 102–112</small></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="area wrap" id="computing">
+    <aside class="a-side">
+      <p class="a-n">03</p>
+      <h2>New computing</h2>
+      <p class="a-q">What would make predictive fracture simulation fast enough to design with?</p>
+      <figure>
+        <a href="publications.html#amrc"><img src="images/amrc.jpg" alt="Adaptive mesh refinement and coarsening around a growing crack" loading="lazy"></a>
+        <figcaption>Adaptive refinement and coarsening: a fine mesh near the crack tip and a coarse crack band behind it.</figcaption>
+      </figure>
+      <p class="a-tags"><span>Adaptive meshing</span><span>FEniCSx</span><span>Machine learning</span><span>Open source</span></p>
+    </aside>
+    <div class="a-body">
+      <div class="blk">
+        <h3>The problem</h3>
+        <p>Phase-field fracture is powerful, but it requires resolving a small regularization length with a very fine mesh. That makes three-dimensional problems, problems with distributed nucleation, and nearly incompressible soft materials very expensive. We develop methods and software that make simulations of fracture orders of magnitude cheaper, and explore new kinds of computing for mechanics.</p>
+      </div>
+      <div class="blk">
+        <h3>Why it is hard</h3>
+        <ul class="dots">
+          <li><b>Where to refine.</b> Existing refinement indicators are heuristic, and mostly designed for problems with pre-existing cracks.</li>
+          <li><b>Growing cost.</b> Refined regions keep growing behind the crack tip, and the global equations are solved repeatedly.</li>
+          <li><b>Generality.</b> The method has to work for any material, geometry, and loading, without tuning.</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <h3>What we have contributed</h3>
+        <ol class="contrib">
+          <li><b>AMRC: adaptive mesh refinement and coarsening.</b> A physics-based refinement indicator derived from violation of the strength surface, a necessary condition for fracture, flags where nucleation or growth is imminent. Fractured regions are replaced by a coarse crack band, so only a small region near the tip stays fine. Implemented in parallel in FEniCSx, and released. <a href="publications.html#amrc">Paper</a></li>
+          <li><b>AMRC-CLIP: crack-tip localization.</b> Solution effort is concentrated on a small active patch around the tip. The exterior is condensed out through a Schur complement and its factorization is reused. Differences from reference solutions stay below 0.5%, while wall-time speedups grow from 6.9 to 22.8 as the domain doubles. <a href="publications.html#amrc-clip">Paper</a></li>
+          <li><b>Open codes and teaching.</b> FEniCS implementations of our theory, a short course on the phase-field approach to fracture, and a workshop on theory and numerical implementation. <a href="software.html">Software</a></li>
+        </ol>
+      </div>
+      <div class="blk">
+        <h3>Why it matters</h3>
+        <p>Fast, trustworthy simulation is what turns a fracture theory into a design tool. It lets engineers explore failure in large three-dimensional structures, and gives the broader community open, reproducible codes to build upon.</p>
+      </div>
+      <div class="blk">
+        <h3>Where we are going</h3>
+        <ul class="dots">
+          <li><b>Neural networks for faster computation.</b> Neural accelerators that replace the most expensive parts of a finite-element solve, for real-time simulation of fracture and cutting.</li>
+          <li><b>Quantum computing</b> for the linear systems at the heart of computational mechanics, an early-stage direction.</li>
+          <li><b>Experimental measurement and inverse problems.</b> Inferring material properties such as strength and toughness from measurements, by combining fast forward simulation with inverse methods.</li>
+          <li><b>Topology optimization for failure resistance.</b> Designing structures and microstructures that resist fracture, guided by AI, with Raphael Pestourie.</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <h3>Key papers</h3>
+        <ul class="rp" data-papers="amrc,amrc-clip,strength-surfaces">
+          <li><a href="publications.html#amrc"><span class="th" aria-hidden="true" style="background-image:url(images/amrc.jpg)"></span><span><b>Adaptive Mesh Coarsening for Efficient Phase-Field Fracture Simulations</b><small><i>2026</i> · Computer Methods in Applied Mechanics and Engineering (accepted)</small></span></a></li>
+          <li><a href="publications.html#amrc-clip"><span class="th" aria-hidden="true" style="background-image:url(images/amrc-clip.jpg)"></span><span><b>Adaptive Crack-Tip Localization of Phase-Field Fracture Computations</b><small><i>2026</i> · Submitted</small></span></a></li>
+          <li><a href="publications.html#strength-surfaces"><span class="th" aria-hidden="true" style="background-image:url(images/strength-surfaces.jpg)"></span><span><b>The phase-field model of fracture incorporating Mohr–Coulomb, Mogi–Coulomb, and Hoek–Brown strength surfaces</b><small><i>2026</i> · Engineering Fracture Mechanics, 340, 112108</small></span></a></li>
+        </ul>
+      </div>
+      <p class="a-links">
+        <a class="btn" href="https://github.com/Aditya-Kumar-Lab-GT/AMRC">AMRC code</a>
+        <a class="btn" href="https://github.com/Aditya-Kumar-Lab-GT/AMRC-CLIP">AMRC-CLIP code</a>
+        <a class="btn" href="software.html">All software</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="area wrap" id="tissue">
+    <aside class="a-side">
+      <p class="a-n">04</p>
+      <h2>Living tissue</h2>
+      <p class="a-q">How do tissues grow, adapt, and build up stress?</p>
+      <figure>
+        <a href="publications.html#remodeling"><img src="images/remodeling.jpg" alt="Remodeling of a fiber-reinforced solid" loading="lazy"></a>
+        <figcaption>A fiber-reinforced solid under increasing stretch, from our theory of remodeling.</figcaption>
+      </figure>
+      <p class="a-tags"><span>Growth</span><span>Remodeling</span><span>Eigenstrain</span><span>Geometric mechanics</span></p>
+    </aside>
+    <div class="a-body">
+      <div class="blk">
+        <h3>The problem</h3>
+        <p>Living tissue is not a passive material. It adds mass, reorients its collagen fibers, and builds internal (residual) stress in response to the forces it experiences. Our goal is to describe these evolutions within a rational-mechanics framework, so that growth and remodeling follow from principles, not from fitted rules.</p>
+      </div>
+      <div class="blk">
+        <h3>Why it is hard</h3>
+        <ul class="dots">
+          <li><b>Empirical laws do not generalize.</b> Earlier work prescribed how remodeling evolves from stress or strain. Such rules cannot be general, so they are not representative of the underlying physics.</li>
+          <li><b>Geometry.</b> Growth changes the stress-free shape of the body, so the natural language is differential geometry and eigenstrain, not just kinematics.</li>
+          <li><b>Competing energies.</b> Growth is a balance between stored elastic energy, the energy cost of growing, and dissipation.</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <h3>What we have contributed</h3>
+        <ol class="contrib">
+          <li><b>Nonlinear mechanics of remodeling.</b> With Arash Yavari, we formulated remodeling as anelasticity with an internal constraint (mass- and volume-preserving evolution), derived from a two-potential approach and the Lagrange–d'Alembert principle. For collagen-reinforced tissue, a remodeling energy models the effort of reorienting fibers to stiffen or strengthen the tissue along the load. <a href="publications.html#remodeling">Paper</a></li>
+          <li><b>Nonlinear mechanics of arterial growth.</b> A geometric theory of growth of an artery, modeled as a thick incompressible anisotropic shell with initial eigenstrains. Growth evolves through a competition between elastic and growth energy, with no artificial upper bound on the growth variable. The model captures the interplay of eigenstrains, residual stress, and dissipation. <a href="publications.html#arterial-growth">Paper</a></li>
+        </ol>
+      </div>
+      <div class="blk">
+        <h3>Why it matters</h3>
+        <p>A first-principles theory of growth and remodeling is a step toward predicting how arteries adapt or fail in disease, how scaffolds and engineered tissues should be loaded, and how to design materials that adapt to their environment.</p>
+      </div>
+      <div class="blk">
+        <h3>Where we are going</h3>
+        <p>We are studying remodeling and fracture together. When a tissue remodels, its fibers reorient and residual stress builds up, which can produce instabilities in an anisotropic solid and in turn shape how and where the tissue fractures. We are bringing the same rigor to tissue failure: constitutive models for the fracture of collagenous tissue, and a better understanding of the mechanical origins of traumatic brain injury, building on our work on cavitation and puncture.</p>
+      </div>
+      <div class="blk">
+        <h3>Key papers</h3>
+        <ul class="rp" data-papers="remodeling,arterial-growth">
+          <li><a href="publications.html#remodeling"><span class="th" aria-hidden="true" style="background-image:url(images/remodeling.jpg)"></span><span><b>Nonlinear mechanics of remodeling</b><small><i>2023</i> · Journal of the Mechanics and Physics of Solids, 181, 105449</small></span></a></li>
+          <li><a href="publications.html#arterial-growth"><span class="th none" aria-hidden="true">25</span><span><b>Nonlinear mechanics of arterial growth</b><small><i>2025</i> · Journal of the Mechanics and Physics of Solids, 210, 106525</small></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="area wrap" id="ice">
+    <aside class="a-side">
+      <p class="a-n">05</p>
+      <h2>Ice and Earth</h2>
+      <p class="a-q">How do glaciers and rock fracture?</p>
+      <figure>
+        <a href="publications.html#glacier-dynamic"><img src="images/glacier-dynamic.jpg" alt="Dynamic phase-field simulation of crevasse growth in a glacier" loading="lazy"></a>
+        <figcaption>Gravity-driven crevasse growth in a grounded glacier, computed with the dynamic phase-field model.</figcaption>
+      </figure>
+      <p class="a-tags"><span>Glaciers</span><span>Crevasses</span><span>Calving</span><span>Dynamic fracture</span><span>Echelon cracks</span><span>Earthquake science</span></p>
+    </aside>
+    <div class="a-body">
+      <div class="blk">
+        <h3>The problem</h3>
+        <p>Fracture shapes the Earth at every scale. Calving and crevassing contribute to ice-mass loss and sea-level rise, and fracture patterns in rock record how faults and fault zones form, which bears on earthquake science. In grounded glaciers, fracture is driven by gravity and has typically been studied with quasi-static linear elastic fracture mechanics. We ask whether the physics of fracture theory, built for engineered solids, can describe fracture in ice and rock at geophysical scales.</p>
+      </div>
+      <div class="blk">
+        <h3>Why it is hard</h3>
+        <ul class="dots">
+          <li><b>Self-weight loading.</b> Gravity never switches off. After a crevasse initiates, a growing region ahead of the tip is pushed past the strength surface.</li>
+          <li><b>A numerical pathology.</b> A quasi-static phase-field model under self-weight becomes strongly overdriven, producing unphysical thickening of the crack band and diffuse damage.</li>
+          <li><b>Scale.</b> Crevasses are meters wide in kilometer-scale domains.</li>
+          <li><b>Crack morphology.</b> Under shear, a single crack can break into an echelon array of many. This pattern is ubiquitous in rock and fault zones, yet its origin had no unified explanation.</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <h3>What we have contributed</h3>
+        <ol class="contrib">
+          <li><b>Propagation is a dynamic instability.</b> We showed that post-nucleation growth in gravity-driven fracture is fundamentally dynamic, not quasi-static, and built a dynamic phase-field model that removes the pathology. Developed with Ravindra Duddu's group at Vanderbilt. <a href="publications.html#glacier-dynamic">Paper</a></li>
+          <li><b>Why planar cracks fragment into echelon cracks.</b> A strength-constrained energy minimization explains how an initially planar crack, loaded in out-of-plane shear, splits into an echelon pattern, for soft and hard materials alike. Two non-dimensional parameters control the fragmentation and crack orientation. Echelon arrays are a classic signature of shear in rocks and faults, so the result opens a path to physics-based models of fracture in the Earth's crust. <a href="publications.html#echelon">Paper</a></li>
+        </ol>
+      </div>
+      <div class="blk">
+        <h3>Why it matters</h3>
+        <p>Better fracture physics means better predictions of calving and, ultimately, of sea-level rise, and a firmer physical basis for interpreting how rock fractures and faults develop, which is relevant to earthquake science. The same insight applies to any fracture driven by self-weight, such as rock slopes and ice shelves.</p>
+      </div>
+      <div class="blk">
+        <h3>Where we are going</h3>
+        <p>Three-dimensional crevasse fields, calving fronts, and coupling fracture to the flow of ice, and shear fracture in rock under compression, using the adaptive methods described under New computing.</p>
+      </div>
+      <div class="blk">
+        <h3>Key papers</h3>
+        <ul class="rp" data-papers="glacier-dynamic,echelon">
+          <li><a href="publications.html#glacier-dynamic"><span class="th" aria-hidden="true" style="background-image:url(images/glacier-dynamic.jpg)"></span><span><b>Dynamic phase-field model for gravity-driven brittle fracture in glaciers</b><small><i>2026</i> · International Journal of Fracture (accepted)</small></span></a></li>
+          <li><a href="publications.html#echelon"><span class="th" aria-hidden="true" style="background-image:url(images/echelon.jpg)"></span><span><b>Why planar cracks fragment into echelon cracks</b><small><i>2026</i> · Extreme Mechanics Letters, 87, 102504</small></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="area wrap" id="polymers">
+    <aside class="a-side">
+      <p class="a-n">06</p>
+      <h2>Polymers and manufacturing</h2>
+      <p class="a-q">How can reaction fronts and phase separation make better polymers, faster?</p>
+      <figure>
+        <a href="publications.html#extrusion-fp"><img src="images/extrusion-fp.jpg" alt="Simulation of frontal-polymerization-based direct ink writing" loading="lazy"></a>
+        <figcaption>Frontal-polymerization-based direct ink writing: a gelled ink is extruded and cured by a self-propagating front.</figcaption>
+      </figure>
+      <p class="a-tags"><span>Frontal polymerization</span><span>3D printing</span><span>Hydrogels</span><span>Thermosets</span></p>
+    </aside>
+    <div class="a-body">
+      <div class="blk">
+        <h3>The problem</h3>
+        <p>In <em>frontal polymerization</em>, a self-propagating exothermic reaction front converts liquid monomer to a fully cured polymer, offering rapid, energy-efficient, out-of-autoclave manufacturing of thermosets and fiber composites. We develop the theory to predict and control it, and extend it to 3D printing and to the design of polymer networks.</p>
+      </div>
+      <div class="blk">
+        <h3>Why it is hard</h3>
+        <ul class="dots">
+          <li><b>Stiff, coupled physics.</b> Chemistry, heat, flow, and large deformation interact across very different time scales.</li>
+          <li><b>Instabilities.</b> Under some conditions the front becomes thermo-chemically unstable, leaving patterns and spatially varying properties.</li>
+          <li><b>Process design.</b> Printing freestanding shapes without support requires choosing extrusion, front, and head velocities together.</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <h3>What we have contributed</h3>
+        <ol class="contrib">
+          <li><b>Predicting the front.</b> Analytical estimates of front velocity that hold for complex reaction kinetics, across dicyclopentadiene, cyclooctadiene, acrylates, epoxies, and fiber composites. <a href="publications.html#front-velocity">Paper</a></li>
+          <li><b>Controlling the front.</b> Embedded conductive metal strips speed up the front through preheating, and phase-changing microparticles absorb reaction energy and suppress instabilities. <a href="publications.html#rapid-fp">Metal strips</a> <a href="publications.html#phase-changing">Microparticles</a></li>
+          <li><b>Shape change and patterns.</b> A coupled thermo-chemo-mechanical theory of gels cured by a front, which explains surface patterns that form under oscillatory loading. <a href="publications.html#surface-patterns">Paper</a></li>
+          <li><b>Printing with fronts.</b> Thermo-chemo-mechanical and rheological models of frontal-polymerization-based direct ink writing, validated by experiments, that identify process parameters for defect-free prints. <a href="publications.html#extrusion-fp">Thermo-chemo-mechanics</a> <a href="publications.html#rheology-fp">Rheology</a></li>
+          <li><b>Air-permeable hydrogels.</b> In a collaboration led by Xuanhe Zhao's group, viscoelastic phase separation of aerogels produced hydrogels with 70 vol% water and a record oxygen permeability of 185 barrer, about tenfold that of pristine hydrogels, for wearables and tissue engineering. <a href="publications.html#nature-hydrogels">Paper</a></li>
+          <li><b>Mechanics of 3D-printed parts.</b> Yield and post-yield behavior of PETG printed by fused filament fabrication, and its dependence on print parameters. <a href="publications.html#petg">Paper</a></li>
+        </ol>
+      </div>
+      <div class="blk">
+        <h3>Why it matters</h3>
+        <p>Energy-efficient manufacturing of lightweight, high-performance polymers and composites, reliable printed parts, and gels that exchange gases with the body, which is essential for the next generation of wearable health monitors and engineered tissues.</p>
+      </div>
+      <div class="blk">
+        <h3>Where we are going</h3>
+        <ul class="dots">
+          <li><b>New uses for frontal polymerization.</b> Exploring where self-propagating reaction fronts can be applied beyond conventional manufacturing, including in-space manufacturing, where the low energy demand of a self-sustaining front is an advantage, and fracture and fatigue studies.</li>
+          <li><b>Biodegradable barrier coatings.</b> An integrated experimental, computational, and machine-learning framework to design biodegradable barrier coatings for paper-based packaging, which brings together our work on soft thin films and polymers.</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <h3>Key papers</h3>
+        <ul class="rp" data-papers="front-velocity,rapid-fp,phase-changing,surface-patterns,extrusion-fp,rheology-fp,nature-hydrogels,petg">
+          <li><a href="publications.html#front-velocity"><span class="th none" aria-hidden="true">21</span><span><b>Analytical estimates of front velocity in the frontal polymerization of thermoset polymers and composites</b><small><i>2021</i> · Journal of Polymer Science, 59(11), 1109–1118</small></span></a></li>
+          <li><a href="publications.html#rapid-fp"><span class="th" aria-hidden="true" style="background-image:url(images/rapid-fp.jpg)"></span><span><b>Rapid frontal polymerization achieved with thermally conductive metal strips</b><small><i>2021</i> · Chaos: An Interdisciplinary Journal of Nonlinear Science, 31(7), 073113</small></span></a></li>
+          <li><a href="publications.html#phase-changing"><span class="th none" aria-hidden="true">21</span><span><b>Manipulating Frontal Polymerization and Instabilities with Phase-Changing Microparticles</b><small><i>2021</i> · The Journal of Physical Chemistry B, 125(27), 7537–7545</small></span></a></li>
+          <li><a href="publications.html#surface-patterns"><span class="th" aria-hidden="true" style="background-image:url(images/surface-patterns.jpg)"></span><span><b>Surface pattern formation induced by oscillatory loading of frontally polymerized gels</b><small><i>2022</i> · Journal of the Mechanics and Physics of Solids, 168, 105055</small></span></a></li>
+          <li><a href="publications.html#extrusion-fp"><span class="th" aria-hidden="true" style="background-image:url(images/extrusion-fp.jpg)"></span><span><b>A thermo-chemo-mechanical model for the material extrusion of frontally polymerizing thermoset polymers</b><small><i>2023</i> · Additive Manufacturing, 103972</small></span></a></li>
+          <li><a href="publications.html#rheology-fp"><span class="th" aria-hidden="true" style="background-image:url(images/rheology-fp.jpg)"></span><span><b>Rheological modeling of frontal-polymerization-based additive manufacturing of thermoset polymers</b><small><i>2023</i> · Computer Methods in Applied Mechanics and Engineering, 418, 116565</small></span></a></li>
+          <li><a href="publications.html#nature-hydrogels"><span class="th" aria-hidden="true" style="background-image:url(images/nature-hydrogels.jpg)"></span><span><b>Air-permeable hydrogels via viscoelastic phase separation of aerogels</b><small><i>2026</i> · Nature, 655, 372–380</small></span></a></li>
+          <li><a href="publications.html#petg"><span class="th none" aria-hidden="true">25</span><span><b>Yield and Post-Yield Tensile Behavior of 3D-Printed PETG</b><small><i>2025</i> · International Journal of Advanced Manufacturing Technology, 142, 1649–1658</small></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap t-join">
+    <h2>Work on these problems with us.</h2>
+    <p>We are looking for students and postdocs who want to work on fundamental questions at the intersection of mechanics, materials, and computing.</p>
+    <a class="btn primary" href="join.html">Join the group</a>
+    <a class="btn" href="publications.html">All publications</a>
+  </section>
+</main>
+
+<script src="js/research.js"></script>
+</body>
+</html>

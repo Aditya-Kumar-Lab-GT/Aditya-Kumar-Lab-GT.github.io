@@ -1,0 +1,35 @@
+.t-hero{padding-bottom:10px}
+.t-sec{padding-top:46px}
+.t-sec>.label{margin-bottom:22px}
+.ph{background:#0b2238 center/cover no-repeat;border:1px solid var(--line);border-radius:4px;aspect-ratio:4/5;width:100%}
+.mono-ph{display:flex;align-items:center;justify-content:center;font:300 clamp(34px,4vw,54px) var(--serif);letter-spacing:.02em;color:rgba(234,170,0,.8);
+  background:radial-gradient(120% 100% at 30% 0%,rgba(0,48,87,.9),rgba(6,26,43,1))}
+
+.pi{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pi h2{font:300 clamp(34px,4.4vw,58px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+.role{font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--oldgold);margin:0 0 12px;line-height:1.5}
+.aff{font-size:15px;line-height:1.6;color:var(--ink-dim);margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0}
+.links a{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .2s,border-color .2s}
+.links a:hover{color:var(--gold);border-color:var(--gold)}
+
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px 24px}
+.person h3{font:400 21px/1.2 var(--serif);letter-spacing:-.01em;margin:16px 0 8px}
+.person .meta{font-size:13px;line-height:1.5;color:var(--ink-dim);margin:0 0 6px}
+.person .focus{font-size:13px;line-height:1.5;color:var(--ink);margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+
+.alumni{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.alumni li{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.alumni b{font:400 19px var(--serif)}
+.alumni span{font-size:14px;color:var(--ink-dim);line-height:1.5}
+
+.t-join{padding-top:70px;padding-bottom:20px}
+.t-join h2{font:300 clamp(28px,3.4vw,44px) var(--serif);letter-spacing:-.02em;margin:0 0 12px}
+.t-join p{color:var(--ink-dim);max-width:520px;line-height:1.6;margin:0 0 22px}
+.t-join .btn{display:inline-block}
+
+@media (max-width:700px){.pi{grid-template-columns:1fr}.pi .ph{max-width:240px}.alumni li{grid-template-columns:1fr;gap:4px}}
+.ph{background-position:center 20%}
+.alumni li{grid-template-columns:64px 200px 1fr;align-items:center}
+.ph.sm{width:64px;font-size:18px}
+@media (max-width:700px){.alumni li{grid-template-columns:64px 1fr}.alumni span{grid-column:1/-1}}

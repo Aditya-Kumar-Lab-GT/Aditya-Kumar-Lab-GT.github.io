@@ -1,0 +1,641 @@
+﻿[
+    {
+        "id":  "amrc-clip",
+        "year":  2026,
+        "featured":  false,
+        "title":  "Adaptive Crack-Tip Localization of Phase-Field Fracture Computations",
+        "authors":  "Dahal, A., Kumar, A.",
+        "venue":  "Submitted",
+        "tags":  [
+                     "Fracture",
+                     "Computation"
+                 ],
+        "art":  "mesh",
+        "pdf":  "https://drive.google.com/file/d/1c9O5hCOWa6M0HXWnHE5PYb3nmjX3nmHA/view?usp=sharing",
+        "project":  "https://aaroshdahal.github.io/phase-field-fracture/amrc-clip/",
+        "code":  "https://github.com/Aditya-Kumar-Lab-GT/AMRC-CLIP",
+        "summary":  "A method that adaptively localizes mesh refinement at the crack tip in phase-field fracture computations.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Adaptive Crack-Tip Localization of Phase-Field Fracture Computations",
+                           "src":  "images/amrc-clip.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "amrc",
+        "year":  2026,
+        "featured":  true,
+        "title":  "Adaptive Mesh Coarsening for Efficient Phase-Field Fracture Simulations",
+        "authors":  "Dahal, A., Gupta, A., Kumar, A.",
+        "venue":  "Computer Methods in Applied Mechanics and Engineering (accepted)",
+        "tags":  [
+                     "Fracture",
+                     "Computation"
+                 ],
+        "art":  "mesh",
+        "pdf":  "https://drive.google.com/file/d/18gZPIMJfSnog2cyS2rqkJSLM5Q-4herx/view?usp=sharing",
+        "project":  "https://aaroshdahal.github.io/phase-field-fracture/amrc/",
+        "code":  "https://github.com/Aditya-Kumar-Lab-GT/AMRC",
+        "summary":  "Adding coarsening to adaptive refinement cuts the number of elements in phase-field fracture simulations by an order of magnitude, while the force–displacement response matches that of a uniform mesh. In a notched-plate test, 25,122 elements replace 369,994.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Adaptive Mesh Coarsening for Efficient Phase-Field Fracture Simulations",
+                           "src":  "images/amrc.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "glacier-dynamic",
+        "year":  2026,
+        "featured":  true,
+        "title":  "Dynamic phase-field model for gravity-driven brittle fracture in glaciers",
+        "authors":  "Dahal, A., Khayaz, U., Duddu, R., Kumar, A.",
+        "venue":  "International Journal of Fracture (accepted)",
+        "tags":  [
+                     "Fracture",
+                     "Ice and Earth"
+                 ],
+        "art":  "ice",
+        "pdf":  "https://drive.google.com/file/d/1PwyG6RdEKcUYGtItEFo7L6OjEgFr5VzV/view?usp=sharing",
+        "summary":  "A dynamic phase-field model for gravity-driven brittle fracture in glaciers.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Dynamic phase-field model for gravity-driven brittle fracture in glaciers",
+                           "src":  "images/glacier-dynamic.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "echelon",
+        "year":  2026,
+        "featured":  false,
+        "title":  "Why planar cracks fragment into echelon cracks",
+        "authors":  "Ward, O., Kumar, A.",
+        "venue":  "Extreme Mechanics Letters, 87, 102504",
+        "tags":  [
+                     "Fracture",
+                     "Theory"
+                 ],
+        "art":  "crack",
+        "pdf":  "https://drive.google.com/file/d/11cPhldCZb5GQS9FXC2NQKN61VH27Ecpi/view?usp=sharing",
+        "code":  "https://github.com/Aditya-Kumar-Lab-GT/Echelon-Crack-Formation",
+        "summary":  "Explains why a planar crack can break into a staggered set of echelon cracks.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Why planar cracks fragment into echelon cracks",
+                           "src":  "images/echelon.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "rational-strength",
+        "year":  2026,
+        "featured":  false,
+        "title":  "Rational mechanics of material strength in brittle solids",
+        "authors":  "Kumar, A., Yavari, A.",
+        "venue":  "Journal of Nonlinear Science, 36, 111",
+        "tags":  [
+                     "Theory",
+                     "Fracture"
+                 ],
+        "art":  "crack",
+        "pdf":  "https://drive.google.com/file/d/1tCtTU_r00We27BVZHR1TUd3KZQ9mUBlT/view?usp=sharing",
+        "summary":  "A rigorous continuum-mechanics treatment of material strength in brittle solids.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Rational mechanics of material strength in brittle solids",
+                           "src":  "images/rational-strength.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "nature-hydrogels",
+        "year":  2026,
+        "featured":  true,
+        "title":  "Air-permeable hydrogels via viscoelastic phase separation of aerogels",
+        "authors":  "Yan XY, Li S, Song WJ, Wu J, Dahal A, Lu G, Deng B, Lee H, Xu H, Chen A, Yao Y, Zhang JH, Gong C, Sun JY, Weitz DA, O’Brien C, Hu Y, Smith ZP, Kumar A, Zhao X",
+        "venue":  "Nature, 655, 372–380",
+        "tags":  [
+                     "Soft materials"
+                 ],
+        "art":  "soft",
+        "pdf":  "https://drive.google.com/file/d/1tkUyD0_iG0M6JFsMnXFf47Wi9nXoo_K8/view?usp=sharing",
+        "summary":  "Hydrogels that are permeable to air, made by viscoelastic phase separation of aerogels.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Air-permeable hydrogels via viscoelastic phase separation of aerogels",
+                           "src":  "images/nature-hydrogels.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "arterial-growth",
+        "year":  2025,
+        "featured":  true,
+        "title":  "Nonlinear mechanics of arterial growth",
+        "authors":  "Kumar, A., Yavari, A.",
+        "venue":  "Journal of the Mechanics and Physics of Solids, 210, 106525",
+        "tags":  [
+                     "Growth and remodeling",
+                     "Theory"
+                 ],
+        "art":  "growth",
+        "pdf":  "https://drive.google.com/file/d/1SQcVeGfBXQWg9owzdYPFOECoMBayLNch/view?usp=sharing",
+        "summary":  "A nonlinear continuum theory of growth in arteries.",
+        "images":  [
+
+                   ]
+    },
+    {
+        "id":  "strength-surfaces",
+        "year":  2026,
+        "featured":  false,
+        "title":  "The phase-field model of fracture incorporating Mohr–Coulomb, Mogi–Coulomb, and Hoek–Brown strength surfaces",
+        "authors":  "Chockalingam, S., Buganza Tepole, A., Kumar, A.",
+        "venue":  "Engineering Fracture Mechanics, 340, 112108",
+        "tags":  [
+                     "Fracture",
+                     "Computation"
+                 ],
+        "art":  "crack",
+        "pdf":  "https://drive.google.com/file/d/1u6BzLG946DbsZyCib3JZf8djeEUdAiFX/view?usp=sharing",
+        "summary":  "Phase-field fracture models that incorporate Mohr–Coulomb, Mogi–Coulomb, and Hoek–Brown strength surfaces.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: The phase-field model of fracture incorporating Mohr–Coulomb, Mogi–Coulomb, and Hoek–Brown strength surfaces",
+                           "src":  "images/strength-surfaces.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "confined-elastomer",
+        "year":  2025,
+        "featured":  false,
+        "title":  "On failure mechanisms and load-parallel cracking in confined elastomeric layers",
+        "authors":  "Dahal, A., Kumar, A.",
+        "venue":  "Extreme Mechanics Letters, 80, 102406",
+        "tags":  [
+                     "Soft materials",
+                     "Fracture"
+                 ],
+        "art":  "soft",
+        "pdf":  "https://drive.google.com/file/d/1TtA0h2-CyJo67aHCTHrlaVFknDPMQMO4/view?usp=sharing",
+        "summary":  "Failure mechanisms, including load-parallel cracking, in confined elastomeric layers.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: On failure mechanisms and load-parallel cracking in confined elastomeric layers",
+                           "src":  "images/confined-elastomer.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "comparison-mixed-mode",
+        "year":  2025,
+        "featured":  false,
+        "title":  "A comparison of phase field models of brittle fracture incorporating strength, I: Mixed-mode loading",
+        "authors":  "Khayaz, U., Dahal, A., Kumar, A.",
+        "venue":  "Engineering Fracture Mechanics, 330, 111679",
+        "tags":  [
+                     "Fracture",
+                     "Computation"
+                 ],
+        "art":  "crack",
+        "pdf":  "https://drive.google.com/file/d/1Ls96Hj4uGgdclgsa_SqPkDDx1U3GX_TA/view?usp=sharing",
+        "code":  "https://github.com/Aditya-Kumar-Lab-GT/Brittle-Fracture-Mixed-Mode",
+        "summary":  "A comparison of phase-field models of brittle fracture that incorporate material strength, under mixed-mode loading.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: A comparison of phase field models of brittle fracture incorporating strength, I: Mixed-mode loading",
+                           "src":  "images/comparison-mixed-mode.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "petg",
+        "year":  2025,
+        "featured":  false,
+        "title":  "Yield and Post-Yield Tensile Behavior of 3D-Printed PETG",
+        "authors":  "Tan, M., Sanserverino, A., Rodriguez-Herrera, A., Kumar, A., Stewart, L.K., Novelino, L.S.",
+        "venue":  "International Journal of Advanced Manufacturing Technology, 142, 1649–1658",
+        "tags":  [
+                     "Polymers and manufacturing"
+                 ],
+        "art":  "front",
+        "summary":  "Yield and post-yield tensile behavior of 3D-printed PETG.",
+        "images":  [
+
+                   ]
+    },
+    {
+        "id":  "tension-compression",
+        "year":  2024,
+        "featured":  false,
+        "title":  "Emergence of tension-compression asymmetry from a complete phase-field approach to brittle fracture",
+        "authors":  "Liu, C., Kumar, A.",
+        "venue":  "International Journal of Solids and Structures, 309, 113170",
+        "tags":  [
+                     "Fracture",
+                     "Theory"
+                 ],
+        "art":  "crack",
+        "pdf":  "https://drive.google.com/file/d/19NgNDGXkFWgPZOSooyGhasAkROUcFnN6/view?usp=sharing",
+        "summary":  "A complete phase-field approach to brittle fracture from which tension–compression asymmetry emerges.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Emergence of tension-compression asymmetry from a complete phase-field approach to brittle fracture",
+                           "src":  "images/tension-compression.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "poker-chip-synthetic",
+        "year":  2024,
+        "featured":  false,
+        "title":  "The poker-chip experiments of synthetic elastomers",
+        "authors":  "Kamarei, F., Kumar, A., Lopez-Pamies, O.",
+        "venue":  "Journal of the Mechanics and Physics of Solids, 188, 105683",
+        "tags":  [
+                     "Soft materials"
+                 ],
+        "art":  "soft",
+        "pdf":  "https://drive.google.com/file/d/1CiAQj1eoKJGL-3K_u7bo7p6JjKjsTHjI/view?usp=sharing",
+        "summary":  "Poker-chip experiments on synthetic elastomers.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: The poker-chip experiments of synthetic elastomers",
+                           "src":  "images/poker-chip-synthetic.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "extrusion-fp",
+        "year":  2023,
+        "featured":  false,
+        "title":  "A thermo-chemo-mechanical model for the material extrusion of frontally polymerizing thermoset polymers",
+        "authors":  "Kumar, A., Zakoworotny, M.J., Balta, J., Aw, J.E., Tawfick, S.H., Sottos, N.R., Geubelle, P.H.",
+        "venue":  "Additive Manufacturing, 103972",
+        "tags":  [
+                     "Polymers and manufacturing"
+                 ],
+        "art":  "front",
+        "pdf":  "https://drive.google.com/file/d/19u07PBaKKFjuKUgSEvGc6GFea96r2P4r/view?usp=drive_link",
+        "summary":  "A thermo-chemo-mechanical model for material extrusion of frontally polymerizing thermoset polymers.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: A thermo-chemo-mechanical model for the material extrusion of frontally polymerizing thermoset polymers",
+                           "src":  "images/extrusion-fp.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "rheology-fp",
+        "year":  2023,
+        "featured":  false,
+        "title":  "Rheological modeling of frontal-polymerization-based additive manufacturing of thermoset polymers",
+        "authors":  "Zakoworotny, M.J., Balta, J., Kumar, A., Tawfick, S.H., Sottos, N.R., Geubelle, P.H.",
+        "venue":  "Computer Methods in Applied Mechanics and Engineering, 418, 116565",
+        "tags":  [
+                     "Polymers and manufacturing",
+                     "Computation"
+                 ],
+        "art":  "front",
+        "pdf":  "https://drive.google.com/file/d/1FgMhgUTA-iGa9HbTQ_aTErpLKIls4Fuv/view?usp=drive_link",
+        "summary":  "Rheological modeling of frontal-polymerization-based additive manufacturing of thermosets.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Rheological modeling of frontal-polymerization-based additive manufacturing of thermoset polymers",
+                           "src":  "images/rheology-fp.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "brazilian",
+        "year":  2023,
+        "featured":  false,
+        "title":  "The strength of the Brazilian fracture test",
+        "authors":  "Kumar, A., Liu, Y., Dolbow, J.E., Lopez-Pamies, O.",
+        "venue":  "Journal of the Mechanics and Physics of Solids",
+        "tags":  [
+                     "Fracture"
+                 ],
+        "art":  "crack",
+        "pdf":  "https://drive.google.com/file/d/1fCcVrhwYWdAIi_ojyWfNJ4eix-LZzMpT/view?usp=sharing",
+        "summary":  "An analysis of the strength of the Brazilian fracture test.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: The strength of the Brazilian fracture test",
+                           "src":  "images/brazilian.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "remodeling",
+        "year":  2023,
+        "featured":  false,
+        "title":  "Nonlinear mechanics of remodeling",
+        "authors":  "Kumar, A., Yavari, A.",
+        "venue":  "Journal of the Mechanics and Physics of Solids, 181, 105449",
+        "tags":  [
+                     "Growth and remodeling",
+                     "Theory"
+                 ],
+        "art":  "growth",
+        "pdf":  "https://drive.google.com/file/d/1JNNVGIe-_1JcKq0OpUNaP3Uga9TX45iF/view?usp=drive_link",
+        "summary":  "A nonlinear continuum theory of remodeling.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Nonlinear mechanics of remodeling",
+                           "src":  "images/remodeling.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "surface-patterns",
+        "year":  2022,
+        "featured":  false,
+        "title":  "Surface pattern formation induced by oscillatory loading of frontally polymerized gels",
+        "authors":  "Kumar, A., Dean, L.M., Yourdkhani, M., Guo, A., BenVau, C., Sottos, N.R., Geubelle, P.H.",
+        "venue":  "Journal of the Mechanics and Physics of Solids, 168, 105055",
+        "tags":  [
+                     "Soft materials",
+                     "Polymers and manufacturing"
+                 ],
+        "art":  "front",
+        "pdf":  "https://drive.google.com/file/d/1xyaS7vK8GaRa6rZmoXKsN0tPUxjyoNF4/view?usp=sharing",
+        "summary":  "Surface patterns form when frontally polymerized gels are loaded cyclically.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Surface pattern formation induced by oscillatory loading of frontally polymerized gels",
+                           "src":  "images/surface-patterns.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "revisited-indentation",
+        "year":  2022,
+        "featured":  false,
+        "title":  "The revisited phase-field approach to brittle fracture: application to indentation and notch problems",
+        "authors":  "Kumar, A., Ravi-Chandar, K., Lopez-Pamies, O.",
+        "venue":  "International Journal of Fracture, 237, 83–100",
+        "tags":  [
+                     "Fracture"
+                 ],
+        "art":  "crack",
+        "pdf":  "https://drive.google.com/file/d/1BNuf-QHOSnywfpgEyhs-P8m7babslBN3/view?usp=drive_link",
+        "summary":  "The revisited phase-field approach to brittle fracture applied to indentation and notch problems.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: The revisited phase-field approach to brittle fracture: application to indentation and notch problems",
+                           "src":  "images/revisited-indentation.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "suspensions",
+        "year":  2021,
+        "featured":  false,
+        "title":  "The nonlinear viscoelastic response of suspensions of rigid inclusions in rubber. I — Gaussian rubber with constant viscosity",
+        "authors":  "Ghosh K., Shrimali B., Kumar, A., Lopez-Pamies O.",
+        "venue":  "Journal of the Mechanics and Physics of Solids, 154, 104544",
+        "tags":  [
+                     "Soft materials",
+                     "Theory"
+                 ],
+        "art":  "soft",
+        "pdf":  "https://drive.google.com/file/d/14p24_J5FNH7QQIPMH-vW-9T6IQQhIAT1/view?usp=drive_link",
+        "summary":  "The nonlinear viscoelastic response of rubber filled with rigid inclusions; part I treats Gaussian rubber with constant viscosity.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: The nonlinear viscoelastic response of suspensions of rigid inclusions in rubber. I — Gaussian rubber with constant viscosity",
+                           "src":  "images/suspensions.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "phase-changing",
+        "year":  2021,
+        "featured":  false,
+        "title":  "Manipulating Frontal Polymerization and Instabilities with Phase-Changing Microparticles",
+        "authors":  "Gao Y., Dearborn M.A., Vyas S., Kumar, A., Hemmer J., Wang Z., Wu Q., Alshangiti O., Moore J.S., Esser-Kahn A.P., Geubelle P.H.",
+        "venue":  "The Journal of Physical Chemistry B, 125(27), 7537–7545",
+        "tags":  [
+                     "Polymers and manufacturing"
+                 ],
+        "art":  "front",
+        "pdf":  "https://drive.google.com/file/d/1f6Hcjrvl15CHZChwa6YEiR0SCAPH5P9E/view?usp=drive_link",
+        "summary":  "Phase-changing microparticles used to manipulate frontal polymerization and its instabilities.",
+        "images":  [
+
+                   ]
+    },
+    {
+        "id":  "rapid-fp",
+        "year":  2021,
+        "featured":  false,
+        "title":  "Rapid frontal polymerization achieved with thermally conductive metal strips",
+        "authors":  "Gao Y., Shaon F., Kumar, A., Bynum S., Gary D., Sharp D., Pojman J., Geubelle P.H.",
+        "venue":  "Chaos: An Interdisciplinary Journal of Nonlinear Science, 31(7), 073113",
+        "tags":  [
+                     "Polymers and manufacturing"
+                 ],
+        "art":  "front",
+        "pdf":  "https://drive.google.com/file/d/1ipVJZtvL2Y0nhpntvLmMtQhHvA0hFjFF/view?usp=drive_link",
+        "summary":  "Rapid frontal polymerization achieved with thermally conductive metal strips.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Rapid frontal polymerization achieved with thermally conductive metal strips",
+                           "src":  "images/rapid-fp.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "front-velocity",
+        "year":  2021,
+        "featured":  false,
+        "title":  "Analytical estimates of front velocity in the frontal polymerization of thermoset polymers and composites",
+        "authors":  "Kumar, A., Gao Y., Geubelle P.H.",
+        "venue":  "Journal of Polymer Science, 59(11), 1109–1118",
+        "tags":  [
+                     "Polymers and manufacturing",
+                     "Theory"
+                 ],
+        "art":  "front",
+        "pdf":  "https://drive.google.com/file/d/1BSZyN0Bmy2j5oaY-FEl1CL1h85Y1vbdo/view?usp=drive_link",
+        "summary":  "Analytical estimates of front velocity in the frontal polymerization of thermosets and composites.",
+        "images":  [
+
+                   ]
+    },
+    {
+        "id":  "poker-chip-gent",
+        "year":  2021,
+        "featured":  false,
+        "title":  "The poker-chip experiments of Gent and Lindley (1959) explained",
+        "authors":  "Kumar, A., Lopez-Pamies O.",
+        "venue":  "Journal of the Mechanics and Physics of Solids, 150, 104359",
+        "tags":  [
+                     "Soft materials",
+                     "Fracture"
+                 ],
+        "art":  "soft",
+        "pdf":  "https://drive.google.com/file/d/1TZJqVQYl1nyQAoeOXUfhBRODDVryQwVV/view?usp=sharing",
+        "summary":  "An explanation of the classic poker-chip experiments of Gent and Lindley (1959).",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: The poker-chip experiments of Gent and Lindley (1959) explained",
+                           "src":  "images/poker-chip-gent.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "nucleation",
+        "year":  2020,
+        "featured":  false,
+        "title":  "Revisiting nucleation in the phase-field approach to brittle fracture",
+        "authors":  "Kumar, A., Bourdin B., Francfort G.A., Lopez-Pamies O.",
+        "venue":  "Journal of the Mechanics and Physics of Solids, 142, 104027",
+        "tags":  [
+                     "Fracture",
+                     "Theory"
+                 ],
+        "art":  "crack",
+        "pdf":  "https://drive.google.com/file/d/1Cf5nEuTO9cNPYlLcNb3nmaU6YF7YAYSt/view?usp=sharing",
+        "summary":  "Revisits fracture nucleation in the phase-field approach to brittle fracture.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Revisiting nucleation in the phase-field approach to brittle fracture",
+                           "src":  "images/nucleation.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "self-healable",
+        "year":  2020,
+        "featured":  false,
+        "title":  "The phase-field approach to self-healable fracture of elastomers: A model accounting for fracture nucleation at large, with application to a class of conspicuous experiments",
+        "authors":  "Kumar, A., Lopez-Pamies O.",
+        "venue":  "Theoretical and Applied Fracture Mechanics, 107, 102550",
+        "tags":  [
+                     "Soft materials",
+                     "Fracture"
+                 ],
+        "art":  "soft",
+        "pdf":  "https://drive.google.com/file/d/1__A3YH0XQZoySZqBLgizSyhHLoCzUt7u/view?usp=drive_link",
+        "summary":  "A phase-field model of self-healable fracture in elastomers that accounts for fracture nucleation.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: The phase-field approach to self-healable fracture of elastomers: A model accounting for fracture nucleation at large, with application to a class of conspicuous experiments",
+                           "src":  "images/self-healable.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "configurational",
+        "year":  2018,
+        "featured":  false,
+        "title":  "The configurational-forces view of the nucleation and propagation of fracture and healing in elastomers as a phase transition",
+        "authors":  "Kumar, A., Ravi-Chandar K., Lopez-Pamies O.",
+        "venue":  "International Journal of Fracture, 213, 1–16",
+        "tags":  [
+                     "Fracture",
+                     "Soft materials",
+                     "Theory"
+                 ],
+        "art":  "crack",
+        "pdf":  "https://drive.google.com/file/d/1N19CtPB3uLP1CS8a8FtAKe6n7vnP7MHl/view?usp=sharing",
+        "summary":  "A configurational-forces view of nucleation, propagation, and healing of fracture in elastomers, treated as a phase transition.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: The configurational-forces view of the nucleation and propagation of fracture and healing in elastomers as a phase transition",
+                           "src":  "images/configurational.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "fracture-healing",
+        "year":  2018,
+        "featured":  false,
+        "title":  "Fracture and healing of elastomers: A phase-transition theory and numerical implementation",
+        "authors":  "Kumar, A., Francfort G.A., Lopez-Pamies O.",
+        "venue":  "Journal of the Mechanics and Physics of Solids, 112, 523–551",
+        "tags":  [
+                     "Fracture",
+                     "Soft materials",
+                     "Theory"
+                 ],
+        "art":  "crack",
+        "pdf":  "https://drive.google.com/file/d/1rRhQiNLcsQqni3i10AsaAtw9befU7VRY/view?usp=sharing",
+        "summary":  "A phase-transition theory of fracture and healing in elastomers, with a numerical implementation.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: Fracture and healing of elastomers: A phase-transition theory and numerical implementation",
+                           "src":  "images/fracture-healing.jpg"
+                       }
+                   ]
+    },
+    {
+        "id":  "cavitation-inertia",
+        "year":  2017,
+        "featured":  false,
+        "title":  "Some remarks on the effects of inertia and viscous dissipation in the onset of cavitation in rubber",
+        "authors":  "Kumar, A., Aranda-Iglesias D., Lopez-Pamies O.",
+        "venue":  "Journal of Elasticity, 126, 201–213",
+        "tags":  [
+                     "Soft materials",
+                     "Theory"
+                 ],
+        "art":  "soft",
+        "pdf":  "https://drive.google.com/file/d/1hbgtDH2ftqkReQK76F-3uz1AzHZLGgLS/view?usp=drive_link",
+        "summary":  "Remarks on how inertia and viscous dissipation affect the onset of cavitation in rubber.",
+        "images":  [
+
+                   ]
+    },
+    {
+        "id":  "two-potential",
+        "year":  2016,
+        "featured":  false,
+        "title":  "On the two-potential constitutive modeling of rubber viscoelastic materials",
+        "authors":  "Kumar, A., Lopez-Pamies O.",
+        "venue":  "Comptes Rendus Mécanique, 344, 102–112",
+        "tags":  [
+                     "Soft materials",
+                     "Theory"
+                 ],
+        "art":  "soft",
+        "pdf":  "https://drive.google.com/file/d/1OjS2zxCiYAUi63TLaPUsjLlEgM8f50cF/view?usp=drive_link",
+        "summary":  "On the two-potential constitutive modeling of viscoelastic rubber.",
+        "images":  [
+                       {
+                           "caption":  "Figure from the paper.",
+                           "alt":  "Figure from: On the two-potential constitutive modeling of rubber viscoelastic materials",
+                           "src":  "images/two-potential.jpg"
+                       }
+                   ]
+    }
+]

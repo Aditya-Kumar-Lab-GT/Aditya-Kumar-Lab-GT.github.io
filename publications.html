@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications · Kumar Research Group</title>
+<meta name="description" content="Journal articles and preprints from the Kumar Research Group at Georgia Tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/publications.css">
+</head>
+<body class="page">
+
+<header class="nav">
+  <a class="brand" href="index.html">Kumar Research Group</a>
+  <nav aria-label="Main">
+    <a href="research.html">Research</a>
+    <a href="publications.html" aria-current="page">Publications</a>
+    <a href="team.html">Team</a>
+    <a href="software.html">Software</a>
+    <a href="news.html">News</a>
+    <a class="join" href="join.html">Join us</a>
+  </nav>
+</header>
+
+<main>
+  <section class="p-hero">
+    <div class="wrap">
+      <div class="p-top">
+        <h1 class="label">Publications</h1>
+        <a class="scholar" href="https://scholar.google.com/citations?hl=en&user=hihrg7gAAAAJ">Google Scholar <span aria-hidden="true">&nearr;</span></a>
+      </div>
+
+      <div class="tools">
+        <label class="search"><span class="sr-only">Search publications</span>
+          <input id="q" type="search" placeholder="Search title, author, or journal" autocomplete="off">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Filter by theme"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap featured" id="featured" aria-label="Selected papers" hidden>
+    <p class="label">Selected</p>
+    <div class="f-grid" id="f-grid"></div>
+  </section>
+
+  <section class="wrap list" id="list" aria-live="polite"></section>
+  <p class="wrap empty" id="empty" hidden>No papers match. Try a different search or theme.</p>
+</main>
+
+<script src="js/publications.js"></script>
+</body>
+</html>

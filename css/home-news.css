@@ -1,0 +1,12 @@
+﻿.recent{padding:clamp(60px,8vw,110px) 0}
+.recent .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.recent-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
+.recent-head .label{margin:0}
+.recent-head a{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .2s,border-color .2s}
+.recent-head a:hover{color:var(--gold);border-color:var(--gold)}
+.recent-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.recent-list li{border-top:1px solid var(--line);padding-top:16px}
+.recent-list .meta{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--oldgold);margin:0 0 10px}
+.recent-list p.t{font:400 18px/1.4 var(--serif);letter-spacing:-.005em;margin:0;color:var(--ink)}
+.recent-list a{color:inherit}
+.recent-list a:hover{color:var(--gold)}

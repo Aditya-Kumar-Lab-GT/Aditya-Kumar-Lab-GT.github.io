@@ -511,7 +511,7 @@
       acc += Math.min(now - last, 50); last = now;
       if (auto) {
         const dur = auto.dur[auto.i] * 60;
-        pT = Math.min(1, frames / (dur * 0.8));
+        pT = Math.min(1, (auto.p0 || 0) + frames / ((auto.load || auto.dur[auto.i] * 0.8) * 60));
         if (frames > dur && auto.onEnd) { auto.onEnd(); return; }
         if (frames > dur) { auto.i = (auto.i + 1) % auto.order.length; fadeTo(auto.order[auto.i]); if (auto.onChange) auto.onChange(auto.i); return; }
       }
@@ -570,7 +570,7 @@
   const figs = { cav: document.getElementById('m-cav'), sim: document.getElementById('m-sim'), vid: document.getElementById('m-vid') };
   const link = (h, t) => '<a href="' + h + '">' + t + '</a>';
   const STEPS = [
-    { name: 'Rupture', kind: 'canvas', scene: 'crack', dur: 5, word: 0, right: '' },
+    { name: 'Rupture', kind: 'canvas', scene: 'crack', dur: 4, load: 4, p0: 0.125, word: 0, right: '' },
     { name: 'Cavitation', kind: 'frames', fig: 'cav', dir: 'images/cavitation', n: 40, secs: 9, word: 0,
       label: () => 'Three simulations · stretch increasing',
       title: 'A cavity pops open.',
@@ -646,7 +646,7 @@
       if (step.title) note.classList.add('on');
       if (step.kind === 'canvas') {
         hero.setScene(step.scene); heroField.style.opacity = '1'; hero.hold = false;
-        hero.setAuto({ order: [step.scene], dur: [step.dur], i: 0, onEnd: () => { if (tok === token) next(); } });
+        hero.setAuto({ order: [step.scene], dur: [step.dur], load: step.load, p0: step.p0, i: 0, onEnd: () => { if (tok === token) next(); } });
         let pe = 0, pl0 = performance.now();
         const pl = now => {
           if (tok !== token) return;

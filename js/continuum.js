@@ -585,7 +585,7 @@
       clips: [{ src: 'videos/thermal.mp4', cap: 'Thermal shock cracks' }, { src: 'videos/branching.mp4', cap: 'Dynamic crack branching' }],
       title: 'It cracks.',
       text: 'From a slab cooled too fast to a crack that splits as it runs, we develop the theory of how ' + link('research.html#fracture', 'fracture') + ' begins and spreads, and compute it with meshes that follow the crack.',
-      right: link('https://doi.org/10.1016/j.cma.2026.119622', 'Dahal, Gupta &amp; Kumar 2026') },
+      right: link('https://doi.org/10.1016/j.cma.2026.119622', 'Dahal, Gupta &amp; Kumar 2027') },
     { name: 'Growth and remodeling', kind: 'canvas', scene: 'growth', dur: 15, word: 2,
       title: 'It grows and remodels.',
       text: link('research.html#tissue', 'Living tissue') + ' grows by adding mass, and its collagen fibers reorient. Growth changes the stress-free shape, so residual stress builds up. Cut an artery wall and it springs open.',

@@ -5,16 +5,16 @@
         "featured":  false,
         "title":  "Adaptive Crack-Tip Localization of Phase-Field Fracture Computations",
         "authors":  "Dahal, A., Kumar, A.",
-        "venue":  "Submitted",
+        "venue":  "Finite Elements in Analysis and Design (accepted)",
         "tags":  [
                      "Fracture",
                      "Computation"
                  ],
         "art":  "mesh",
         "pdf":  "https://drive.google.com/file/d/1c9O5hCOWa6M0HXWnHE5PYb3nmjX3nmHA/view?usp=sharing",
-        "project":  "https://aaroshdahal.github.io/phase-field-fracture/amrc-clip/",
+        "project":  "https://aditya-kumar-lab-gt.github.io/amrc_and_clip/amrc-clip/",
         "code":  "https://github.com/Aditya-Kumar-Lab-GT/AMRC-CLIP",
-        "summary":  "A method that adaptively localizes mesh refinement at the crack tip in phase-field fracture computations.",
+        "summary":  "The fracture problem is solved only on a small patch around the crack tip. The linear-elastic rest of the domain is condensed onto the patch boundary through a Schur complement; its stiffness matrix is factorized again only when the patch moves. Global quantities differ from those computed with adaptive mesh refinement and coarsening (AMRC) by less than 0.5% on average, and in the surfing problem the speed-up over AMRC grows from 6.9× to 22.8× as the domain size is doubled.",
         "images":  [
                        {
                            "caption":  "Figure from the paper.",
@@ -25,18 +25,18 @@
     },
     {
         "id":  "amrc",
-        "year":  2026,
+        "year":  2027,
         "featured":  true,
         "title":  "Adaptive Mesh Coarsening for Efficient Phase-Field Fracture Simulations",
         "authors":  "Dahal, A., Gupta, A., Kumar, A.",
-        "venue":  "Computer Methods in Applied Mechanics and Engineering (accepted)",
+        "venue":  "Computer Methods in Applied Mechanics and Engineering, 464, 119622",
         "tags":  [
                      "Fracture",
                      "Computation"
                  ],
         "art":  "mesh",
         "pdf":  "https://drive.google.com/file/d/18gZPIMJfSnog2cyS2rqkJSLM5Q-4herx/view?usp=sharing",
-        "project":  "https://aaroshdahal.github.io/phase-field-fracture/amrc/",
+        "project":  "https://aditya-kumar-lab-gt.github.io/amrc_and_clip/amrc/",
         "code":  "https://github.com/Aditya-Kumar-Lab-GT/AMRC",
         "summary":  "Adding coarsening to adaptive refinement cuts the number of elements in phase-field fracture simulations by an order of magnitude, while the force–displacement response matches that of a uniform mesh. In a notched-plate test, 25,122 elements replace 369,994.",
         "images":  [
